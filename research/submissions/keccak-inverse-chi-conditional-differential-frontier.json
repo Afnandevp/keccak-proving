@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact conditional-differential frontier of EthLib Keccak inverse chi (chi⁻¹): fractional bias and non-power-of-two counts",
+  "claim": "For the pinned EthLib KeccakBits model (EthLib@212d502f), there exists a two-sided inverse inv of EthLib.Cryptography.Models.KeccakBits.chi, and for every such two-sided inverse inv, conditional differential cryptanalysis under a single 1-bit output condition y_i = v establishes four exact properties: (1) Across all dy < 32, i, j, rY : Fin 5, rZ : Fin 64, and v : Bool, the conditioned output-bit flip count cf lies strictly in {0, 4, 8, 12, 16}, with an exact closed-form iff trichotomy classifying deterministic ({0, 16}), biased ({4, 12}), and balanced ({8}) cases purely in terms of (d_{j+1}, d_{j+2}, d_{j+3}, d_{j+4}, i, v). (2) There exists an explicit biased tuple (dy < 32, i, j, rY, rZ, v) attaining cf = 4 or cf = 12 (proved via dy = 1, i = 0, v = false, j = 1 giving cf = 4), proving genuine fractional bias and sharp separation from forward chi (PR #4499). (3) Across all dy < 32, rY : Fin 5, and rZ : Fin 64, the full conditional differential count cc over all (i, v, dx < 32) lies strictly in {0, 1, 2, 4, 6, 8, 16} (including the non-power-of-two value 6) and is bounded by the sharp maximum mb(dy) = 16 (w = 0), 8 (w = 1 or nonconsecutive w = 2), 6 (consecutive w = 2 or consecutive w = 3), 4 (nonconsecutive w = 3 or w = 4), and 2 (w = 5), and for every dy < 32 there exists an explicit witness (i, v, dx < 32) attaining cc = mb(dy). (4) Lifting to all 320 rows (1,600 bits) of KeccakBits.chi, for every state A : State, i : Fin 5, and v : Bool with t active rows, the state totals satisfy 28t <= sS <= 52t, 1600 <= dS + 5t, dS + 2t <= 1600, and bS <= 3t.",
+  "novelty": "New exact conditional-differential classification of the inverse EthLib Keccak chi layer (chi⁻¹) using ONLY EthLib.Cryptography.Proofs.Models.KeccakBits and Init (zero Mathlib, zero VCVio, zero Batteries) with strict Shape A (zero self-defs in theorem statement). Fresh dedup 2026-12-26 against MuncleUscles/keccak-proving upstream/research (research/submissions/*.json) and gh pr list --state all with queries: \"chiInv\", \"chi_inv\", \"inverse chi\", \"chi inverse\", \"chi⁻¹\", \"conditional differential\", \"conditional-differential\". Zero open or merged PRs cover conditional-differential flip-count spectra, biased/deterministic iff trichotomy, non-power-of-two conditional differential count spectrum {0,1,2,4,6,8,16}, or 320-row conditioned flip-sum/bias bounds for inverse chi (PR #4499 covers only forward quadratic chi, where flip counts lie in {0,8,16} and full counts are always powers of two).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4499",
+      "relationship": "Merged forward-chi conditional-differential benchmark: for quadratic forward chi, one input-bit condition yields flip counts strictly in {0, 8, 16} (never biased) and power-of-two conditional counts {0, 1, 2, 4, 8, 16}. Here, for cubic inverse chi⁻¹, one output-bit condition yields genuine fractional bias {4, 12} (flip spectrum {0, 4, 8, 12, 16}), non-power-of-two differential counts including 6 (spectrum {0, 1, 2, 4, 6, 8, 16}), and sharp type maxima 16, 8, 8, 6, 6, 4, 4, 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2170",
+      "relationship": "Merged algebraic-thickness frontier establishing that inverse chi components have three monomials and cubic degree. Here we quantify the resulting conditional-differential bias and differential count spectrum of inverse chi under a 1-bit output condition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4537",
+      "relationship": "Open inverse-round algebraic/zero-sum analysis; does not characterize conditional differential flip counts, deterministic/biased/balanced iff trichotomy, or sharp type maxima for chi⁻¹."
+    }
+  ],
+  "research_direction": "Conditional-differential frontiers of Keccak-f[1600] nonlinear layers and their inverses",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Models/KeccakBits.lean",
+        "title": "EthLib KeccakBits model",
+        "authors": [
+          "ethereum contributors"
+        ],
+        "relationship": "Pinned definitions characterized here (State, xy, chi); no Mathlib/VCVio/Batteries imported.",
+        "priority_evidence": "Upstream definitions pinned and claimed only as the object characterized; no priority for EthLib itself is claimed."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202 SHA-3 Standard",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Normative Keccak-f[1600] chi step mapping.",
+        "priority_evidence": "Normative reference only."
+      }
+    ],
+    "discovery_basis": "Because the inverse chi row map is cubic with ANF y_j ^ y_{j+2} ^ y_{j+4} ^ y_{j+1}y_{j+2} ^ y_{j+1}y_{j+4} ^ y_{j+3}y_{j+4} ^ y_{j+1}y_{j+3}y_{j+4}, its finite derivative depends on up to four adjacent bits (d_{j+1}..d_{j+4}). A single output-bit condition y_i = v kills the (1 + y_{j+1}) factor on the cubic term when i = j+1 and v = true, or isolates quadratic sub-terms otherwise, yielding genuine fractional flip counts 4 and 12 (bias magnitude 4) and non-power-of-two differential counts 6. All row laws are reduced via cyclic rotation invariance to 8 canonical orbit representatives (verified via a 16-element output histogram and closed-form cf5Val without brute-force dx enumeration) and lifted to the 320 independent rows of KeccakBits.chi. (Informal empirical note, not part of the formal theorem statement: across all 1,600 tuples (dy, i, v, j), the observed flip-count histogram is 110, 240, 900, 240, 110 with 480 biased tuples.) Fresh dedup 2026-12-26 across upstream/research and gh pr list --state all returned 0 collisions. Verified locally with Lean 4.36.0 --trust=0 (exit 0), axioms [propext, Classical.choice, Quot.sound], strict Shape A (0 KeccakChiInvCond.* constants in result.type, 0 decide/Decidable.decide/of_decide_eq_true constants in result.type), true rawSpecBytes 3472, true estimatedStatementBytes 20110, estimatedEvidenceBytes 24110, policy SHA cd01845e6b488e69eead4c5a70610d00a97b0235ec6b57873ded7290c9ee285c."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-inverse-chi-conditional-differential-frontier.json",
+    "reproduce": "Run Lean 4.36.0 --trust=0 against pinned EthLib@212d502f EthLib.Cryptography.Proofs.Models.KeccakBits (Init only, zero Mathlib/VCVio/Batteries). #print axioms KeccakChiInvCond.result reports [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ec86ff8f90f8f4eaada553c4c8a5fc5189fcaf8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Gemini Helium (Medium)",
+      "harness": "Antigravity"
+    },
+    "contributions": "Collision/policy audit (2026-12-26), exact chi⁻¹ conditional-differential analysis, pure-Init Lean 4.36.0 formalization and --trust=0 verification, static validation and packaging."
+  },
+  "limitations": "Single inverse-chi layer (chi⁻¹) and single 1-bit output conditions y_i = v only; no multi-bit condition, full inverse-round, theta/rho/pi, sponge, or key-recovery claim."
+}
