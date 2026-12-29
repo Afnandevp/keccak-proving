@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact transversal-packing frontier of one-round EthLib Keccak round (theta, rho, pi, chi, iota) for all lane widths",
+  "claim": "Every output bit (x, y, z) of EthLib.Cryptography.Hash.Keccak.round (pinned EthLib@212d502f, W = 64, RHO) depends on the 33-bit union of three 11-bit theta-cones routed through rho, pi, and chi, with zero chi cancellation. KeccakRoundTransversalPackingFrontier.result proves four tightly coupled results simultaneously with zero self-definitions and zero decide constants in the theorem type: (1) Direct bit-level grounding of EthLib.Cryptography.Hash.Keccak.round (all 24 rounds ir : Fin 24, all 1,600 output bits): output bit (x, y, z) depends only on its 33-bit cone union S_round(x, y, z), every bit in S_round(x, y, z) is genuinely active (there exist states differing only at that bit that flip output bit (x, y, z)), and EthLib.Cryptography.Hash.Keccak.RHO satisfies the exact 5-congruence non-collision predicate at W = 64, yielding exact 33-uniformity and 33-regularity on all 1,600 bits. (2) Exact non-collision and threshold characterization for all lane widths w >= 1: for any rotation table r : Fin 5 -> Fin 5 -> Fin w, the 5-congruence predicate holds iff the three theta-cones feeding every chi gate are pairwise disjoint, and a non-colliding table exists iff 5 <= w (impossible for w in {1, 2, 3, 4}, witnessed for all w >= 5 by r(_, u) = (2 * u.val) % 5). (3) Parametric rational LP duality and full-hypergraph uniqueness for all w >= 1, all r, and all D > 0: every fractional transversal with edge sums >= 33*D has total weight >= 25*w*D with uniform weight D as the unique minimizer, and dually every fractional packing with star sums <= 33*D has total weight <= 25*w*D with uniform weight D as the unique maximizer, proved purely over Int/Nat via B = P_chi P_pi P_rho P_theta and its transpose (no Mathlib, no DFT). (4) Parametric integral bounds 33*|H| >= 25*w, 33*|P| <= 25*w, and single-lane transversal |H| = w for all w >= 1 and non-colliding r; and concrete W = 64 bounds 49 <= tau <= 64 (strict gap >= 1617/1600) and 24 <= nu <= 48 (strict gap >= 100/99) with the explicit 3-orbit p = 8 packing witness {(4,0,0), (0,2,7), (1,3,7)} x {z + 8m} (24 pairwise-disjoint 33-bit edges = 792 / 1,600 bits).",
+  "novelty": "First exact parametric and concrete one-round transversal-packing frontier directly grounded in EthLib.Cryptography.Hash.Keccak.round (full theta -> rho -> pi -> chi -> iota composition), zero Mathlib imports (EthLib.Cryptography.Hash.Keccak and Init only), strict Shape A (0 self-definitions and 0 decide constants in result.type). Prior work analyzed only isolated single layers: PR #4850 (11-uniform theta hypergraph, optima 25w/11 = 1600/11) and PR #4731 / #4717 (3-uniform chi row hypergraph, optima 1600/3). This work unifies all 5 step mappings via the exact 5-congruence non-collision iff characterization, sharp w >= 5 existence threshold, pure-Int/Nat LP duality and full-hypergraph uniqueness (no DFT/Mathlib), zero-cancellation activity for all 33 x 1,600 bit-level dependencies across all 24 rounds, and the concrete 24-edge p = 8 packing witness for W = 64.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #4850 (Exact fractional and integral transversal-packing frontier of EthLib Keccak theta for all lane widths)",
+      "relationship": "Complementary single-layer result: #4850 analyzes the 11-uniform theta hypergraph in isolation, whereas this work establishes the full one-round theta-rho-pi-chi-iota composition frontier (33-uniform / 33-regular hypergraph, 5-congruence non-collision iff, w >= 5 existence threshold, zero chi cancellation across all 24 rounds, pure-Int LP uniqueness, and concrete 24-edge W = 64 packing witness)."
+    },
+    {
+      "reference": "keccak-proving PR #4731 (Exact fractional transversal and packing frontier of EthLib Keccak chi constraints: both optima 1600/3, unique uniform, gap 6/5)",
+      "relationship": "Complementary single-layer result: #4731 covers only the 3-uniform chi row layer at fixed W = 64, whereas this work covers the composed 33-uniform full Keccak round across all lane widths w >= 1 and directly proves bit-level activity and non-collision for EthLib.Cryptography.Hash.Keccak.round."
+    }
+  ],
+  "research_direction": "Parametric LP duality, non-collision geometry, and integrality gaps for composed EthLib Keccak-f[1600] round constraint hypergraphs",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib Keccak-f[1600] definition",
+        "authors": [
+          "ethereum contributors"
+        ],
+        "relationship": "Pinned definitions characterized here (State, State.zero, W, ROUNDS, RC, RHO, rotl, theta, rho, pi, chi, iota, round); Init only, zero Mathlib.",
+        "priority_evidence": "Upstream definitions pinned and claimed only as the object characterized; no priority for EthLib itself is claimed."
+      }
+    ],
+    "discovery_basis": "Fresh collision audit against MuncleUscles/keccak-proving upstream/research and recent PRs on 2026-12-29 returned 0 collisions on one-round composed transversal/packing frontiers, 5-congruence non-collision thresholds, or 24-edge p = 8 round packings. Verified locally with Lean 4.36.0 --trust=0 against pinned EthLib@212d502f (zero Mathlib imports, zero private declarations, zero split/split_ifs/fun_cases/grind). Audit of Candidate.olean confirmed OUTSIDE_NS_LEAKS=0, PRIVATE_LEAKS=0, SPLITTER_LEAKS=0, ETHLIB_SYNTH_LEAKS=0, UNSAFE_LEAKS=0, PARTIAL_LEAKS=0, SELF_CONSTS=0, DECIDE_CONSTS=0, policy SHA cd01845e6b488e69eead4c5a70610d00a97b0235ec6b57873ded7290c9ee285c."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-round-transversal-packing-frontier.json",
+    "reproduce": "Run Lean 4.36.0 --trust=0 against pinned EthLib@212d502f EthLib.Cryptography.Hash.Keccak (Init only, zero Mathlib). Verify #print axioms KeccakRoundTransversalPackingFrontier.result is strictly a subset of [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ec86ff8f90f8f4eaada553c4c8a5fc5189fcaf8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Gemini Helium (Medium)",
+      "harness": "Antigravity"
+    },
+    "contributions": "Mathematical design (5-congruence non-collision iff, w >= 5 threshold, pure-Int/Nat LP duality and mod-5 descent uniqueness, zero-cancellation activity, 3-orbit p = 8 packing witness), pure-Init Lean 4.36.0 formalization over pinned EthLib@212d502f, zero-leak .olean audit, and static validator checks."
+  },
+  "limitations": "Single-round EthLib.Cryptography.Hash.Keccak.round (theta -> rho -> pi -> chi -> iota) only. At W = 64 the concrete integral bounds establish 49 <= tau <= 64 and 24 <= nu <= 48 rather than exact integral optima; multi-round hypergraphs are out of scope."
+}
