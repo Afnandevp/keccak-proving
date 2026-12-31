@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Optimal coordinate peak two for a five-coordinate cubic sumcheck of 131,072 calls to 24 EthLib chi layers",
+  "claim": "Five nonnegative integer cubic penalties on a Boolean chi row vanish together exactly on correct rows. Each is at most two. A scalar integer cubic on all ten bits vanishing on correct rows and positive elsewhere must reach at least seven. Consequently five such jointly detecting coordinates cannot all have peak one, since their sum would have peak at most five. Pack the five counts into independent field directions. For 131072 calls of 24 EthLib chi layers, each count is at most 2013265920. The theorem gives a zero sum exactly for correct layers, perfect completeness and at most 2^-128 false acceptance for adaptive cubic sumcheck over 30 uniform field draws with exact terminal reads.",
+  "novelty": "Each six-wire detector sees two adjacent discrepancies. It may miss a local error, but the five rotations jointly detect every erroneous row. The signed integer certificate annihilates every squarefree monomial through degree three. Its positive mass on incorrect rows exceeds six times its negative mass there. Packing the independent peak-three checks of #4989 certifies 65536 dyadic calls under the same coordinate no-wrap bound.",
+  "limitations": "The optimum prices nonnegative integer cubic coordinates on Boolean rows, with five available base-field directions. It does not optimize arbitrary field penalties. The field has characteristic 2130706433 and size 2130706433^5. Fixed pre- and post-chi states are checked independently. No commitment authentication, round linkage, sponge or runtime claim.",
+  "research_direction": "Soundness-backed Keccak chi layer reductions",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4989",
+      "relationship": "The four-wire cubic has positive values 1 and 3. Giving each lane an independent field direction still leaves coordinate peak three."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5176",
+      "relationship": "My earlier scalar gate reached row peak eight. The jury rejected it on merit. No scalar gate or proof was reused."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5190",
+      "relationship": "Cyclic averaging and a linear certificate rule out quadratic positive gates there. Here a new signed measure tests the full cubic space and bounds the sum of coordinate peaks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5171",
+      "relationship": "My earlier quadratic check needs three additional bits per row. Here the inputs are just the ten raw bits."
+    },
+    {
+      "reference": "https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.pdf",
+      "relationship": "Standard sumcheck and adaptive root counting. The folding proof here is self-contained."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent ternary truth-table synthesis using integer finite differences and cyclic coverage. An independently generated signed measure certifies a lower bound for all scalar cubics. No external proof bundles."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-adjacent-trits.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on KeccakAdjacentTrits.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction, bound and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
