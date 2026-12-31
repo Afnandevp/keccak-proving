@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exactly 18 affine multipliers in a Horner chain for a weighted EthLib Keccak-256 padding check",
+  "claim": "Over any finite field of characteristic above 255 and size at least 2^128, take a raw 136-byte array, any valid one-block length 0 through 135 encoded by eight bits, and arbitrary field weights. Compute the weighted sum of the EthLib padded bytes. Start from an affine function of the bits and repeatedly multiply the accumulator by a fixed affine function of those bits and add another affine function. The multipliers are shared across all weights and inputs. Exactly 18 multipliers suffice and are necessary. The same schedule represents every length table and admits a decomposition linear in weights and affine in raw bytes. For any fixed incorrect claimed block at most a 2^-128 fraction of all weight vectors give equality.",
+  "novelty": "A sequence of affine cuts isolates the neighbors of sixteen Hamming centers, takes in the eight extra lengths, and finishes with weight slices of the centers. Affine interpolation on each cut and division off it give the chain. Conversely single-byte differences force threshold functions. Normalizing away inner constants bounds the number of functions on the seven-bit face even when addends depend arbitrarily on weights and raw bytes.",
+  "limitations": "Counts only accumulator multipliers in the stated class. Affine addends, input preparation and openings have their own costs. The error bound requires fresh independent uniform weights after fixing the bytes and length. No commitment scheme, full permutation protocol, privacy or runtime claim.",
+  "research_direction": "Keccak-specific sumcheck and GKR reductions for pad10*1 keccak256",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5180",
+      "relationship": "Cubic length selectors with two advice bits, a different degree and resource metric."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5182",
+      "relationship": "Length recovery using padding markers. The accumulator here works directly from binary length bits."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5197",
+      "relationship": "Fixed deterministic byte measurements. Here one random weighted opening tests a previously fixed block."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5174",
+      "relationship": "Peak balanced bit penalties rather than the number of multipliers in an affine recurrence."
+    },
+    {
+      "reference": "https://www.math.brown.edu/reschwar/MathNotes/notes11.pdf",
+      "relationship": "Standard binary Hamming code used for partitioning the seven-bit face."
+    },
+    {
+      "reference": "https://pcmap.unizar.es/~gasca/investig/GSSurvey.pdf",
+      "relationship": "Background on multivariate interpolation."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent derivation by projecting a private-length padding check onto one scalar, interpolating successive affine slices and counting normalized parameters. Uses standard Hamming geometry and polynomial interpolation. No research bundle dependencies."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-padding-newton.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on KeccakPaddingNewton.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction, bound and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
