@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Multi-round EthLib Keccak chi QDTM bounds, active-row floors, 4,096-transition classification, and global 9:1 RC[ir] Markov-failure law",
+  "claim": "Directly over pinned EthLib.Cryptography.Hash.Keccak (theta, rho, pi, chi, iota, round, RC, ROUNDS = 24), EthlibKeccakQdtmCompositionFixedKey.result proves in strict Shape A (zero self-definitions, zero decide/Decidable/BEq constants in result.type, EXPORT_PY_EXACT_BYTES = 24,350): (0) direct row-level chi5 grounding to EthLib.Cryptography.Hash.Keccak.chi (forall A y z, r5 (chi A) y z = chi5 (r5 A y z)); (1) single-row 5-bit chi QDTM bounds (|QDTM(v,b,u,a)| <= DDT(a,b), <= 8 for a != 0, and |QDTM(v,b,u,0)| <= 16 for (u,v) != (0,0)); (2) single-row active-row diffusion (>= 11 active rows after L = pi o rho o theta) and 2-round / 3-round active-row floors (>= 4 and >= 6 active rows); (3) universal r-round trail-magnitude dominance over the product of DDT entries; and (4) exhaustive 4,096-transition trail classification together with a global 2^1600 partition bijection ({b // P b} x (Fin 26 -> Bool) ~= State for every round ir : Fin ROUNDS, eliminating P,F vacuity) realizing the exact 9:1 RC[ir][0] Markov-failure law (cardinality 9 on the 12 odd-RC[ir][0] rounds where RC[ir] &&& 1 = 1, vs unique cardinality 1 on the 12 even-RC[ir][0] rounds where RC[ir] &&& 1 = 0), plus the exact RC[ir][0] parity partition mask 0x50f4f1.",
+  "novelty": "First strict Shape A Lean 4.36.0 formalization uniting direct EthLib.Keccak.chi row grounding, multi-round nonlinear chi QDTM bounds, 1-/2-/3-round active-row floors, universal r-round trail dominance, exhaustive 4,096-transition classification, and an explicit global 2^1600 partition bijection for the exact 9:1 RC[ir][0] Markov-failure law directly over pinned EthLib with zero self-definitions, zero decide/BEq/Decidable constants in result.type, zero errors, zero warnings, zero module leaks, and zero partial/unsafe declarations.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #5004 (ethlib-chi-qdtm-frontier)",
+      "relationship": "Complementary single-layer result: #5004 proves single-row Beyne-Rijmen QDTM support-size laws and active-row fan-out frontiers for isolated EthLib.Keccak.chi and chi^-1, explicitly noting that multi-round fixed-key quasidifferential trail clustering requires composing those row-level slices with theta, rho, pi, and iota -- which this submission formalizes end-to-end through the global partition bijection and 9:1 RC[ir][0] Markov-failure law."
+    }
+  ],
+  "research_direction": "Multi-round EthLib Keccak QDTM composition and fixed-key RC[ir] interference",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked live MuncleUscles/keccak-proving PRs #5151-#5165 on 2026-12-30; zero prior submissions formalize multi-round EthLib Keccak nonlinear chi QDTM composition, direct chi row grounding, 4,096-transition classification, and the global 2^1600 partition bijection for the 9:1 RC[ir][0] Markov-failure law."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-keccak-qdtm-composition-fixed-key.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-keccak-qdtm-composition-fixed-key.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ec86ff8f90f8f4eaada553c4c8a5fc5189fcaf8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Gemini Helium (Medium)",
+      "harness": "Antigravity"
+    },
+    "contributions": "Eliminated nanoda_bin.exe stack overflow on PR #5066: deterministic cone sweep pinpointed lam_xor (causing e_zero_of_diff/c4096, t1_eqs_flip/t1em/t1aIff/c9o, and t2_eqs_flip/t2em/t2aIff/c1e to overflow). Replaced ac_rfl and 25-rule simp only in lam_xor with flat helpers (u64_xor_swap_mid, lam_xor_col5, lam_xor_rotl, lam_xor_re, lam_xor_lane, lam_xor_theta, lam_xor_rho, lam_xor_pi). All 6 local v4.36.0 checkers (leanchecker, leanchecker-paranoid, lean4lean, nanoda_bin, con-leche, con-ron) pass exit 0 on the 32.75 MiB export; strict Shape A, 0/0/0/0/0 leaks, EXPORT_PY_EXACT_BYTES = 24,350, Lean 4.36.0 --trust=0."
+  },
+  "limitations": "The exact 9:1 Markov-failure law holds globally via the explicit {b // P b} x (Fin 26 -> Bool) ~= State partition bijection (giving 9 vs 1 solutions per 2^26 coset, i.e., 9*2^1574 vs 1*2^1574 total states per round); extending this differential/quasidifferential analysis beyond 3 rounds to full 24-round Keccak-f[1600] remains open."
+}
