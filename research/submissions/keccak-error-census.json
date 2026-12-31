@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Unweighted degree-22 raw Keccak round checks for every batch below 2^22 calls",
+  "claim": "For any m < 4194304 Boolean traces of all 24 EthLib Keccak-f rounds, the unweighted sums of a fixed family of tests at every site vanish exactly when every transition is correct. Each test reads three sets of eleven predecessor bits and the corresponding iota-adjusted successor bit. Substitution of degree-d columns gives degree at most 22d. Over the degree-five KoalaBear extension, given exact interpolated columns of degree at most m, two independent field draws combine the sites and tests. A degree-at-most-22m reply with zero sum at the sample nodes is checked at a fresh point. Honest replies always pass and every adaptive strategy on a false batch passes with probability at most 2^-128.",
+  "novelty": "Errors split by the nonlinear sign. A signed residual balances their counts. On either inactive condition, all erroneous 23-bit patterns have identical sign product. Subtracting their point indicators cancels the top term. Equal counts would force at least 2^21 errors on that side alone, even when the two inactive conditions overlap.",
+  "limitations": "Unweighted across calls only. This is a degree and batch-range result. The 4194305 tests per site, 34 raw reads and long univariate reply can be costly. No runtime improvement, optimality at smaller sizes, opening protocol or sponge claim.",
+  "research_direction": "Full-round Keccak sumcheck with identical local tests across calls",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5022",
+      "relationship": "Degree 23 covers up to p−1 calls using three counters. Its obstruction at 2^22 applies to all raw local degree-22 sums. Here the missing range strictly below that threshold is covered using more reads."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5068",
+      "relationship": "My local degree-17 result separates single outputs. Its check does not guarantee that errors across calls cannot cancel."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5054",
+      "relationship": "My weighted check also uses raw signs of EthLib lambda supports. Here the coefficient of a given test at a given site is identical across calls."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5164",
+      "relationship": "My inverse check uses multiple successor bits at each site and a positive penalty. This forward check uses just the corresponding successor bit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5073",
+      "relationship": "The degree-eight inverse check changes the read model and uses weighting."
+    },
+    {
+      "reference": "https://people.cs.georgetown.edu/jthaler/sumcheck.pdf",
+      "relationship": "Standard sumcheck and root counting with exact terminal evaluations."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent truth-table and frequency argument. Standard polynomial tools and pinned EthLib bit identities. No imported research proof or candidate construction."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-error-census.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on KeccakErrorCensus.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction, bound and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
