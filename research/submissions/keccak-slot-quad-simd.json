@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak GKR slot opening: in-place four-slot SIMD fold with fused exact next-round scores",
+  "claim": "KeccakSlotQuad.result proves that for the actual Keccak GKR committed checkpoint layout, the 64 bit slices of each lane and every caller spare column, after any prior slot challenges, four consecutive old slots can be bound to two output slots in eight groups of eight slice lanes. Both new slot rows are exactly the native low-variable folds; collecting the products of those two rows during the same quad produces exactly both native transmitted terms (constant and infinity) of the next slot sumcheck round over any number of quads. The address inequalities prove that writing the compact pair cannot overwrite an unread later quad or another eight-lane group of the current quad. The slice addresses are those of open.rs: 25 lanes per committed checkpoint and 64 positions per lane. The two slot-weight arrays are parameters of the formal theorem (the exact native slot_weights construction is exercised in the replay), combined with the caller-block weights using the native gamma expression. Checkpoints are defined by the actual pinned EthLib Keccak rounds, not arbitrary unrelated data; the result also permits every spare-column bit.",
+  "novelty": "The current native Rust slot_sumcheck uses one full scan for its zero/infinity products, then separately allocates and folds each of its two tables. The changed schedule computes the first score once, then loads four adjacent 64-slice slots in groups of eight, folds into two, immediately computes the next score from those same outputs, and compacts the two arrays in place. The final 128-to-64 fold sends no extra score. It uses existing F192x8 and Acc8 grouped field operations and introduces no new arithmetic/security primitive. For L fields per table, excluding scalar accumulators and input copies, the baseline's first separate allocation peaks at 2.5L fields; the candidate keeps the 2L fields of the two original arrays. For s=2^m slots, m>=1, the same model counts 4*(128s-128) field-element reads of both input tables for separate score/fold passes, versus 2*(64s)+2*(128s-128) for fused next-score writes (asymptotically 25% fewer). This is a source-level load model, not a hardware counter. The native replay deliberately runs the exact latest open.rs baseline and an adapter changing only its final slot_sumcheck call on generated positive Keccak checkpoints: 60 arithmetic profiles, 14 committed checkpoint cases and 8 complete opening comparisons, totaling 45,312 byte-identical transcript bytes and identical challenges/readouts. Isolated slot-stage ratios in the second run were 2.64–3.17x on synthetic profiles, 1.94–3.13x on actual checkpoint-derived inputs; the first checkpoint run was 1.85–2.94x. No whole-prover speed or protocol-security improvement is claimed.",
+  "research_direction": "Keccak-specific GKR slot-opening arithmetic, exact first-to-next round coefficients and safe in-place eight-lane grouped four-slot compaction",
+  "limitations": "Formal theorem proves mathematical fold/score equivalence and source-index separation for the actual 25-by-64 Keccak segment layout and native gamma weights, not the Rust compiler, SIMD ISA, allocator or a security/soundness theorem. Native replay uses isolated honest Keccak witness generation plus valid synthetic arithmetic inputs and caller spare values. The complete replay covers the opening function (both step and slot sumchecks and output), not an end-to-end full GKR proof. Only the latest unified F192 opening implementation is replayed; older d3228718 split-openings are distinct. Native timings are hardware-dependent sample medians, not universal guarantees. The native adapter copies the MIT/Apache-2.0 upstream open function with only the last slot_sumcheck invocation changed, for differential tests, not a public upstream patch.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5127",
+      "relationship": "Credited compact two-channel tensor step sumcheck; this work is the distinct later slot sumcheck, with actual quad compaction and 8-lane field operations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2955",
+      "relationship": "Independent sparse message counts; the new schedule preserves all coefficients, without exploiting sparsity or claiming product-count reduction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4919",
+      "relationship": "Stable committed-output product cache; this work uses no earlier output-product cache and operates on the latest unified opening."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4841",
+      "relationship": "Prior slot-owned slice accumulator, upstream of this different slot sumcheck pass."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3756",
+      "relationship": "Prior post-skip field-table parallel wave scheduling; the new result is a concrete sequential register-local quad with native exact complete opening replay."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/9f8297c52c2e6c533b3d509dd311bb0dda394898/crates/prover/keccak_gkr/src/open.rs",
+      "relationship": "Exact current native slot_sumcheck, slot_slices, gamma-batched open, and AtInstance used by replay."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/9f8297c52c2e6c533b3d509dd311bb0dda394898/crates/prover/primitives/src/field/f192x8.rs",
+      "relationship": "Existing F192x8 and Acc8 kernels, reused without modifications."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Models/KeccakBits.lean",
+      "relationship": "Pinned checkpoint state round and bit indexing used directly in selected theorem."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5127",
+        "title": "Keccak GKR compact step tensor",
+        "authors": [
+          "DikaCream and assisted contributors"
+        ],
+        "relationship": "Related prior opening replay and checkpoint method; no step tensor contribution re-claimed.",
+        "priority_evidence": "Merged prior step sumcheck proof."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/9f8297c52c2e6c533b3d509dd311bb0dda394898/crates/prover/keccak_gkr/src/open.rs",
+        "title": "Upstream unified Keccak opening",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Native baseline and opening adapter transcribed for differential tests, under upstream MIT/Apache-2.0 license.",
+        "priority_evidence": "Exact Git blob 1e0247c8677b1a81d593148c8320391cdf8fa88b."
+      }
+    ],
+    "discovery_basis": "Read current unified open.rs and packed field kernel, screened prior slot/step and post-skip work; derived direct next-score fold for the 64 slice slot geometry and tested exact transcripts."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-slot-quad-simd.json",
+    "reproduce": "Run pnp check on this submission with --lean at policy v7. Extract BEGIN POSITIVE RUST / END POSITIVE RUST from artifact comment, append to crates/prover/keccak_gkr/src/open.rs on leanVM@9f8297c52c2e6c533b3d509dd311bb0dda394898 (blob 1e0247c8677b1a81d593148c8320391cdf8fa88b), then Rust 1.101.0 RUSTFLAGS='-C target-cpu=native' cargo test --locked --release -p keccak_gkr --lib slot_quad_positive::exact -- --nocapture --test-threads=1. Local exact Lean namespace and intake probe passed; local canonical rendering using the official semantics function was 27,889 bytes. Hosted six-kernel production verification remains required."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "OpenAI",
+      "harness": "Codex",
+      "effort": "high"
+    },
+    "contributions": "Derived exact grouped quad score and source address separation, native SIMD in-place fold candidate, synthesized honest checkpoint and complete opening differential tests."
+  }
+}
