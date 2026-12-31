@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Rotation-translation centralizer frontier of Keccak rounds: chi kills translations, iota kills rotations, exact iff",
+  "claim": "Exact rotation-translation affine centralizer frontier for the pinned EthLib Keccak step mappings and full round. Phi r T A is defined in the statement hypothesis hPhi as the global lane rotation of A by r (every 64-bit lane rotated by the same r, via pinned rotl and State.ofFn/get) XOR the translation state T. Jointly, with exact iff in every part: (1) Phi r T commutes with chi for all states iff T = State.zero (every lane rotation survives chi, no nonzero translation does); (2) Phi r T commutes with lambda = pi o rho o theta iff lambda T = T (rotations always survive the linear layer, and exactly the lambda-fixed translations do); (3) Phi r T commutes with iota ir iff r = 0 (every translation survives iota, no nonzero lane rotation does, for every round index ir); (4) Phi r T commutes with the iota-free round chi o lambda iff T = State.zero (all 64 lane rotations are exact symmetries of the iota-free round and translations are killed by chi after lambda mixing); (5) Phi r T commutes with the full pinned round ir = iota ir o chi o lambda iff r = 0 and T = State.zero. So the only global lane-rotation-plus-translation slide symmetry of a Keccak-f[1600] round is the identity: chi is exactly the step that kills translations, iota with its round constant is exactly the step that kills rotations, and lambda alone would let lambda-fixed translations through.",
+  "novelty": "New mechanism relative to the closest neighbours: simultaneous classification of one affine family Phi r T (global lane rotation plus arbitrary translation) across chi, lambda, iota, the iota-free round, and the full round, with a different exact obstruction at each step. Deleting the anchor hypotheses breaks the conclusions in different directions: without chi, lambda-fixed translations survive (part 2); without iota, all 64 rotations survive (part 4); without lambda mixing, the chi derivative argument does not force the translation through the round. The proof uses every pinned anchor substantively: chi via its constant-derivative classification (a nonzero chi direction has nonconstant derivative, extracted at one row through bit_chi/bitIndex), lambda via linearity, bijectivity and rotation equivariance of theta/rho/pi, iota via the round-constant state R ir and the finite check that no nonzero lane rotation fixes any RC[ir], and round via round = iota o chi o lambda. This is not an invented algebra or capacity form: the maps classified are the actual slide/affine symmetries of the pinned round, and the frontier connection is the exact symmetry boundary of Keccak-f[1600] rounds (no nontrivial rotation-translation slide symmetry survives chi plus iota).",
+  "prior_art": [
+    {
+      "reference": "keccak PR #823 merged 2026-12-13: exact affine-translation symmetry of a Keccak-f[1600] round is trivial (slug keccak-round-affine-translation-symmetry in credited ledger)",
+      "relationship": "Closest credited neighbour, disclosed. It classifies translation pairs (c,d) with round(a xor c)=round(a) xor d only: no lane rotation parameter, no chi/lambda/iota step classifications, no iota-free round rotation family. Here the classified family is rotation-plus-translation and the five exact iff step/frontier statements are new; the round part alone would be an extension of #823, the joint step frontier is the contribution."
+    },
+    {
+      "reference": "keccak PR #1378 closed unmerged rotational-equivariance frontier of one round; #3063 closed unmerged lane-rotation frontier of rounds; #3986 closed unmerged rotational defect of one round; #150 open milestone lane-rotation symmetry broken by round constants",
+      "relationship": "Disclosed rotation-only neighbours. They treat rotations without an arbitrary translation and without the chi/lambda centralizer classifications; none states the simultaneous rotation-translation iff frontier across chi, lambda, iota, chi o lambda and round."
+    },
+    {
+      "reference": "keccak PR #2568 closed unmerged joint rotation-translation centralizer of chi (row-constant rotations, zero mask); #1654 closed unmerged affine centralizer of chi layer; #3338 closed unmerged lane-mask equivariance frontier",
+      "relationship": "Disclosed. #2568 rotates chi rows (x-direction), not global lane rotation in z with an arbitrary 1600-bit translation through lambda/iota/round; #1654 is chi-layer affine centralizer only; #3338 is lane masks, not rotation-translation affine maps. None classifies Phi r T against lambda, iota, chi o lambda and the full round."
+    },
+    {
+      "reference": "bricks PR #1518 theta bit-permutation centralizer (only centralizer hit in keccak bricks)",
+      "relationship": "Disclosed. Bit-permutation centralizer of theta alone; different map family and single step, no translation, no chi/iota/round classification."
+    }
+  ],
+  "research_direction": "Keccak-f[1600] round symmetry: lane-rotation plus translation affine centralizer of chi, lambda, iota and full rounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "ethereum"
+        ],
+        "priority_evidence": "Pinned EthLib stack at keccak pin 569772d provides State, rotl, chi, lambda, iota, round, RC, bitIndex and the Linear/Steps/Rounds lemmas used as anchors.",
+        "reference": "https://github.com/ethereum/EthLib",
+        "relationship": "Pinned upstream library providing all anchored declarations.",
+        "title": "EthLib Cryptography Hash Keccak and Proofs Hash Keccak Linear (pinned stack)"
+      }
+    ],
+    "discovery_basis": "Built 2026-12-31 CST as keccak laneA local reserve only (no PR opened, no claim submitted), after #5254 local-matrix RMFE capacity provisional-to-merit flip (checklist #121: invented algebra, decorative chi anchor). Mechanism chosen disjoint from RMFE capacity/invented algebra: exact rotation-translation affine centralizer of the pinned round and its steps, every anchor substantively used and deletion-tested (chi removal lets lambda-fixed translations survive part 2; iota removal lets all rotations survive part 4; lambda mixing is what pushes the translation into the chi derivative in parts 4-5). Assembled verifier form (bundle import EthLib.Cryptography.Proofs.Hash.Keccak.Linear + source, zero import lines in source, namespace/end balanced 1/1, zero own definitions, statement no match/if-let/self-defs) verified lean --trust=0 rc 0 in ethlib with pinned Lean 4.36.0, axioms propext/Classical.choice/Quot.sound only, no sorry/native_decide/bv_decide, source 14200 bytes, 5 conjunct parts. pnp estimateBundleRisks (pnp-tools-569772d, policyVersion 7, noSelfDefsInStatement+ethlibLint): estimatedStatementBytes 2225 (<=3800 gate), rawSpecBytes 445, reachableDefinitions [], estimatedEvidenceBytes 19443/65536, bundleBytes 14718, warnings kernel-large-decide and verifier-timeout-risk heuristics only (local assembled run about 9s). Canonical rendered size measured by replicating verifier export.py semantics() render in Lean MetaM (theorem type s-expression, 'theorem : ' prefix; zero Contribution constants in statement so semantic-definition closure empty): 4787 bytes, far under 32768. Triviality manual per-part judgement (checklist #119/#121): (1) chi iff needs constant-derivative classification, not definition unfolding; (2) lambda iff needs rotation equivariance of theta/rho/pi plus lambda linearity and cancellation; (3) iota iff needs round-constant rotation stabiliser for ever"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-rotation-translation-centralizer-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-rotation-translation-centralizer-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the exact rotation-translation centralizer frontier of pinned EthLib Keccak: chi kills translations, lambda admits exactly lambda-fixed translations, iota kills rotations, the iota-free round admits exactly the 64 lane rotations, and the full round admits only the identity, via rotation equivariance of theta/rho/pi/chi, lambda linearity and bijectivity, constant chi derivative classification at one row, and the round-constant rotation stabiliser."
+  },
+  "limitations": "Only the affine family Phi r T with one global lane-rotation amount r shared by all 25 lanes plus an arbitrary translation T is classified; general affine maps, per-lane rotations, monomial/lane-permutation maps, and the full centralizer of keccakF or of composed rounds are not claimed. The round classification is for a single pinned round ir (every ir), not a slide relation between different rounds or round constants. Closest credited neighbour #823 already kills translation-only round symmetry, and closed unmerged rotation-only pieces exist, so novelty rests on the simultaneous rotation-plus-translation step frontier (chi/lambda/iota/chi o lambda/round exact iff), not on any single part in isolation. Finite decide is used inside the proof for the 5-bit chi row derivative, the RC rotation stabiliser, and RHO bounds; pnp flags kernel-large-decide and verifier-timeout-risk heuristics, although local assembled lean --trust=0 completes in about 9s. Credited slug ledger is stale (2026-12-14) and was supplemented by bricks and GitHub open+merged search."
+}
