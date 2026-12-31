@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact iota lane-value sector frontier of EthLib Keccak-f[1600]: all rounds iff seven basis XORs (formal)",
+  "claim": "Over pinned ethereum/EthLib@212d502f4cdecf59985e427a7c31e5a623be5416, for every lane-value sector S (a predicate on UInt64 lanes), iota of every round preserves the sector of states whose 25 lanes all lie in S, on every Keccak-f[1600] state, if and only if S is closed under XOR with each of the seven basis words 1, 2, 8, 128, 32768, 2^31 and 2^63 supported on the round-constant bit positions 0, 1, 3, 7, 15, 31, 63. Necessity: iota on a constant state XORs one round constant into lane 0, and each basis word is an XOR of round constants (for example 2 = RC0^RC1^RC2^RC4^RC5^RC6), so schedule preservation forces every basis XOR. Sufficiency: every one of the 24 round constants is an XOR of basis words and iota touches only lane 0. Hence the restricted lane alphabets surviving the full round-constant schedule are exactly the unions of cosets of the 128-element mask group on those seven bits: no weaker lane-local closure suffices, and Boolean, periodic or masked alphabets survive exactly when they are unions of such cosets.",
+  "novelty": "First complete lane-value sector classification for the iota step mapping over the full 24-round schedule for an arbitrary sector S, with the exact seven-basis-word XOR closure criterion coming from the span of the round constants. Screening 2026-12-31: credited research submissions (1148 slugs; sector cards are theta lane-value/two-lane/two-slice/two-sheet, chi lane-value and order-four fixed, separable and slice-period sectors, no iota lane-value sector), bricks index (2391 bricks; no lane-value sector or iota sector brick), GitHub PR titles open (219) and closed (4989) plus search for iota lane-value sector / iota sector mask / round-constant coset returns only two-lane-value iota and rho+iota rigidity cards, no general-S iota classification and no open same-topic PR. The proof is exact on the whole 1600-bit state: necessity reads the seven basis XORs off constant states through explicit round-constant combinations, sufficiency decomposes all 24 round constants into basis words. This is not a two-value specialization, a chi product wire, a restricted-slice AND bound, or a readout.",
+  "limitations": "Classification for iota alone over all 24 rounds and for sectors defined lane-wise by one predicate S: it does not classify theta, rho, chi, lambda or full-round sectors, position-dependent lane alphabets, or AND-gate costs of restricted-sector implementations.",
+  "research_direction": "Keccak-f[1600] step-mapping sector frontier: iota over all rounds preserves exactly the seven-basis-XOR-closed lane-value sectors.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4602",
+      "relationship": "Closed: two-lane-value sector frontier of iota, preserved iff u=v, mask zero, or mask is the lane difference. A two-element specialization for one mask; here an arbitrary sector S over all 24 rounds with the exact seven-basis-word criterion from the round-constant span."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4657",
+      "relationship": "Closed: rho+iota lane-value sector rigidity, closed under both iff empty or all lanes. Joint rho rotation closure collapses the sector; iota alone over the full schedule has the nontrivial exact criterion proved here, unions of 128-element mask cosets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-chi-lane-value-sector-and-or-ternary-xor-frontier.json",
+      "relationship": "Credited: chi lane-value sector frontier, preserved iff AND/OR/ternary-XOR closed. Chi is the nonlinear row map; iota is the affine round-constant injection into lane 0, and its exact criterion is XOR closure under the seven basis words spanning the round constants, proved independently."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-theta-lane-value-sector-classification.json",
+      "relationship": "Credited: theta lane-value sector classification (affine shift-closed criterion). Theta is linear and mixes columns; iota touches only lane 0 with round constants supported on seven bit positions, giving a mask-coset criterion instead."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash/Keccak.lean",
+      "relationship": "Pinned upstream defining iota, RC, ROUNDS and State, imported via EthLib.Cryptography.Hash.Keccak.State and used in the root statement; it states no sector classification."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Screened credited slugs (1148), bricks (2391), and GitHub PR titles open (219) and closed (4989) on 2026-12-31; no general lane-value sector classification for iota over all rounds. Closest two-lane iota, rho+iota rigidity, chi-sector and theta-sector cards disclosed in prior_art. The seven-basis criterion was identified by computing the GF(2) span of the 24 round constants: rank seven on bit positions 0, 1, 3, 7, 15, 31, 63, with explicit combinations for each basis word and basis decompositions of every round constant.",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib Keccak-f[1600] rounds (pinned)",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Defines iota, RC, ROUNDS and State, imported via EthLib.Cryptography.Hash.Keccak.State and used in the root statement.",
+        "priority_evidence": "Pinned EthLib commit 212d502f4cdecf59985e427a7c31e5a623be5416."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-iota-lane-value-sector-round-constant-basis-frontier.json",
+    "reproduce": "Run pnp check research/submissions/keccak-iota-lane-value-sector-round-constant-basis-frontier.json --lean. Selected theorem Contribution.result, imports [EthLib.Cryptography.Hash.Keccak.State]."
+  },
+  "attribution": {
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "hanxue220 contributes the exact iota lane-value sector frontier over all 24 rounds for pinned EthLib Keccak-f[1600] (model Muse Spark 1.3, harness Muse). Upstream EthLib declarations attributed to EthLib contributors.",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  }
+}
