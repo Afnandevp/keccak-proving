@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Which k coefficient positions pack k EthLib Keccak chi updates? Exact feasibility and minimum read sets",
+  "claim": "Fix k distinct nonnegative exponents for both operands of one unreduced binary polynomial multiplication. A set of their indices is closed if every representation of a sum of two of its exponents by two available exponents stays inside the set. Let H_i be the least closed set containing i. Select one arbitrary site in each of k independent EthLib states. The operands carry the complemented first and ordinary second neighbor bits of each site. All k XOR changes from the input to chi are recoverable by some shared encoder and decoder, even allowing arbitrary functions, exactly when these k hulls are distinct. In that case an additive encoder works with each output i summing the distinct product coefficients at the pair sums from H_i. For every additive encoder and any decoder using fixed coefficient sets per output, a single permutation matches each of those canonical sets to a superset among the actual read sets.",
+  "novelty": "Every pair of operand vectors is realized at a fixed site by setting two lanes independently. The preimages of monomials under a successful encoder separate positions by closed sets. Intersecting them through the full closure system gives invertible triangular coordinates. For an additive encoder a determinant term matches positions to preimage bits, forcing each corresponding sumset into the decoder by testing monomial products against zero.",
+  "limitations": "The number of available coefficient positions equals the channel count. Both operands use the same encoding. The read-set lower bound assumes additive encoding and fixed coordinate dependence of the decoder on all product polynomials. No unrestricted width or runtime optimum is claimed. The result concerns only chi updates.",
+  "research_direction": "Binary polynomial RMFE channel packing",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1686",
+      "relationship": "One monomial per channel requires progression-free exponents. The same set of positions can admit a mixed basis even when a progression is present."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2189",
+      "relationship": "Arbitrary decoders for monomial inputs. Here the shared encoder can also be arbitrary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2375",
+      "relationship": "One common factor times monomials keeps the progression obstruction. No common factor is assumed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3152",
+      "relationship": "Classifies two-tap columns for prescribed spaced singleton reads. Here the available operand positions are prescribed and decoder sets are optimized."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3171",
+      "relationship": "Bounds total tap incidence and classifies one spare term. Our budget is the number of available input positions, with unrestricted reuse between channels."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent search over sparse binary columns suggested working with all preimages of monomials. The proof uses finite incidence inversion and the determinant expansion. No research bundles."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-support-hulls.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on KeccakSupportHulls.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction, bound and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
