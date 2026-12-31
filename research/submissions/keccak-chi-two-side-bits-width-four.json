@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Two linear side bits cannot drop chi-correlated RMFE packing width to three: width four exact",
+  "claim": "For a five-bit vector a (the negated shifted chi-input row, a_i = not row_{i+1}), the chi-correlated RMFE operands are a and its shifted complement sh(a)_i = not a_{i+1}, and the target is the chi AND term wt(a)_i = a_i AND (not a_{i+1}). One shared GF(2)-linear encoder of width W is applied to both operands; the decoder receives the carryless product of the two encodings together with TWO linear side bits side_s(a) = xor_i (s_i AND a_i) and side_t(a) = xor_i (t_i AND a_i) for fixed masks s and t, and must recover wt(a) for every a. The root theorem TwoSide.result, anchored on the pinned EthLib KeccakBits chi (chi output bit = lane bit XOR wt of the negated shifted row), proves the exact frontier: width three is impossible for every pair of linear side bits, every linear encoder and every decoder; width two is likewise impossible for every pair; and width four is attainable, with an explicit encoder and explicit decoder polynomial for the independent side-bit pair given by the row-parity mask 11111 and the coordinate mask 10000, verified over all 32 rows. So a second linear side bit buys no further width reduction beyond the first: with two linear side bits the exact chi-correlated packing width stays four, the same width one good linear side bit already attains, and no pair of linear side bits reaches width three.",
+  "novelty": "Merged #5214 classified every single linear side bit: width four iff the mask is nonzero and not a distance-two pair, width three never. This bundle settles the two-side-bit question that classification leaves open, and the answer is negative in a strong form: even two arbitrary linear side bits together cannot reach width three, for any encoder or decoder. The proof is not a counting bound (width three plus two side bits is five linear bits, so counting allows it): the combined encoding-plus-side-bits map must be injective, hence bijective, so every side-bit slot has a unique kernel row; if both masks are even, a nonzero even kernel vector d and a row a with a_i xor a_{i+1} = d_i make complementing a swap the two packed factors, so the product and both side bits are unchanged while wt changes; if some mask is odd, the zero-product rows force the all-ones row into the kernel, and the zero-product rows rotInv(d) and its complement for a kernel row d in a third slot force wt(rotInv d) = wt(comp d) and wt(comp (rotInv d)) = wt(d), which no nonconstant d satisfies. Fresh dedup 2026-12-31 on MuncleUscles/keccak-proving (gh search prs, title match): 'side bits', 'two linear', 'pair side', 'width three chi' and 'width 3 side' have no hits on this question; 'side bit' hits are #5214, #5185 and unrelated theta/advice results, and no open PR in the current open list addresses two linear side bits for chi-correlated packing.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5214",
+      "relationship": "Merged and credited: exact single-linear-side-bit frontier, width four iff the mask is nonzero and not a distance-two pair, width three never for one side bit. This bundle proves two linear side bits together still cannot reach width three, so the second side bit buys no width reduction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5185",
+      "relationship": "Merged and credited: one row-parity side bit drops chi-correlated RMFE width to exactly four. The width-four construction here reuses that parity-side-bit encoder and decoder, with a second independent coordinate side bit also given to the decoder, while the new content is the width-three impossibility for every pair of linear side bits."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5096",
+      "relationship": "Merged and credited: chi-correlated RMFE width five exact with no side information. Here two linear side bits are given to the decoder and the exact width is shown to stay at four, not drop to three."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5228",
+      "relationship": "Open: list-decoding the chi AND term from a binary-polynomial RMFE product, list size two exactly at width four. Different resource: a list decoder at width four with no side bits; here exact decoding with two linear side bits and width three impossibility."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5233",
+      "relationship": "Open: opening the operand sum drops chi AND RMFE packing to width four exact. Different side information: the operand sum is opened, not two linear side bits of the row, and no width-three impossibility for linear side bits is claimed there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5236",
+      "relationship": "Open: unknown alignment of the packed product still decodes chi AND at width five exact. Different question: alignment ambiguity at width five with no side bits; here two known linear side bits and the exact width-four frontier."
+    }
+  ],
+  "research_direction": "Two-linear-side-bit frontier for chi-correlated RMFE packing of the Keccak chi AND term",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Models/KeccakBits.lean",
+        "title": "Pinned EthLib KeccakBits model: theta, rho, pi, chi, iota and round function",
+        "relationship": "The root theorem anchors on EthLib KeccakBits chi: the chi output at each coordinate is the lane bit XOR wt of the negated shifted row, the AND term the packed product and two side bits decode.",
+        "priority_evidence": "Policy v7 libraries pin EthLib at 212d502f in .open-math/open-policy.json of MuncleUscles/keccak-proving.",
+        "authors": [
+          "EthLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Exhaustive computational scout first: for every span of two side masks (187 spans) and every width-three linear encoder (32^3 per span, checked in C over all 32 rows), no encoder makes the packed product plus the two side bits determine wt, while width four with a parity side bit was already known. The proof was then found by splitting on the parity of the two masks. Combined encoding-plus-side-bits injectivity gives a unique kernel row in each of the four side-bit slots. Both masks even: an even nonzero kernel vector d exists among the three nonzero slot rows, a row a with a_i xor a_{i+1} = d_i exists by the explicit prefix formula, and complementing a swaps the two encoder factors (enc(comp a) = enc(sh a) and enc(sh (comp a)) = enc(a)), so commutativity of the carryless product makes the product and both side bits agree on a and comp a while wt differs. Some mask odd: the all-ones row has zero product and side-bit slot pi, so the kernel row in slot pi has wt zero and must be all-ones itself, putting all-ones in the kernel; for a kernel row d in a slot distinct from zero and pi, the zero-product rows rotInv(d) and comp(rotInv(d)) must match the wt values of the kernel rows in their slots, forcing wt(rotInv d) = wt(comp d) and wt(comp (rotInv d)) = wt(d) after excluding wt(rotInv d) = wt(d) by rotation invariance, and a five-bit case check shows no nonconstant d satisfies the pair. Width two is the combined-map collision argument. The width-four encoder and decoder polynomial are the parity-side-bit construction from merged #5185, verified in Lean over all 32 rows."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-two-side-bits-width-four.json",
+    "reproduce": "Hosted Lean verification on the PR after the signed claim is submitted (6 checkers), plus Open-Mathematics-Check static preflight. Locally verified with Lean 4.36.0 (pinned toolchain) on a standalone replica with a stub KeccakBits xy/chi/State of identical definitions and the Mathlib cardinality lemmas (collision and bijective_of_nat_card_le, the latter from the imported Mathlib.SetTheory.Cardinal.Finite) stubbed as axioms: exit 0, no sorry/native_decide/bv_decide in the submitted source. An exhaustive C scout over all two-mask spans and all width-three encoders independently confirms width three is unattainable."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0f39143Bb82222487Fb36413B01D227cBBE10C39",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Original Lean proof that two linear side bits cannot drop chi-correlated RMFE packing width to three: combined-map injectivity and slot kernel rows, the both-even-mask complement factor-swap collision, the odd-mask zero-product argument forcing all-ones into the kernel and a rotation identity no nonconstant kernel row satisfies, width-two impossibility by combined-map collision, an explicit width-four construction for the parity plus coordinate side-bit pair, and the anchor identifying wt with the pinned EthLib chi AND term."
+  },
+  "limitations": "Exactly two linear side bits of the correlated chi row are given to the decoder; nonlinear side bits, three or more side bits, promises on the row, distinct encoders per operand, affine encoders and decoder read counts are not covered, and no classification of which pairs attain width four is claimed beyond the explicit independent pair. The width-four decoder is an explicit polynomial in the product coefficients and the parity side bit; no linear decoder is claimed. Exactly the chi AND term of one row is decoded, not a full round or layer, and no end-to-end GKR cost claim is made."
+}
