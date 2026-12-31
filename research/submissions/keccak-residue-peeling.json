@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Joint Keccak χ packing across arbitrary binary field residues, sharp for quintic and sextic places",
+  "claim": "For one low bit of lane zero in each of k arbitrary EthLib states, pack the two operands of the χ update by separate binary linear maps into any finite product of binary fields. A joint linear decoder of their componentwise product recovers all k updates only if k is at most the sum of the field dimensions rounded up after halving each. For every basis column of the first map, the dimensions on its nonzero support may instead be added before halving and rounding up. For dimensions five and six the sum is attained with one binary polynomial multiplication and a common linear encoder of degree below n, provided the algebra map to the product is onto from degree below n and the first five powers of the image of X are independent in each factor.",
+  "novelty": "Projecting away the cheaper side of a supported multiplication preserves the rank bound for each remaining slice even when the projected maps no longer decode individual bits. This permits induction through overlapping supports. The construction lifts quadratic interpolation independently at all factors.",
+  "limitations": "The upper bound accounts for field observations, not unrestricted polynomial coefficient readers. No tightness claim for other field dimensions. Each channel is taken from an independently variable state.",
+  "research_direction": "Binary polynomial RMFE packing for Keccak χ channels",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1822",
+      "relationship": "Two field products via a full support or a split. Here the number of fields and their support overlaps are unrestricted."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/537",
+      "relationship": "Joint squarefree readers with a two-column local rank defect bound. No covering pair needed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/492",
+      "relationship": "Regular-column classification at total degree 4m+1. No regularity hypothesis here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/93",
+      "relationship": "Sharper restrictions for a single large binary field. The parity bound need not be attained there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/34",
+      "relationship": "Linked polynomial construction with additional leading data. The bound here counts only the specified field observations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5271",
+      "relationship": "Same author, fixed coefficient sets for polynomial products. Field images with shared support require a different rank argument."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by testing whether sharing quartic factors could increase their combined capacity. A column acts invertibly on its support. Rank loss under input and output projections gives a recursive bound. Attainment uses standard interpolation at zero, one and infinity. No external research bundles."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-residue-peeling.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on KeccakResiduePeeling.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction, bound and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
