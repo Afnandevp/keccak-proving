@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Sharing Boolean carries across all 320 EthLib theta columns still requires 640 bits for exact integer sums",
+  "claim": "For each input state take the five lane bits at each column and bit position, sum them and subtract the EthLib column parity bit. Represent these 320 integers by affine forms in one common Boolean word. Every such representation valid on all states needs at least 640 bits. Two binary digits per site with weights 2 and 4 attain 640. Modulo 2130706433 the same lower bound holds when every affine value has absolute value at most 2130706428 before reduction. Even unrestricted residues require at least 620 bits. The attaining rows admit a one-round sumcheck of squared residuals over a field of size 2130706433^5. With fixed Boolean tables, distinct interpolation nodes and exact terminal evaluation, an incorrect parity vector passes on at most 638 challenges, at most a 2^-128 fraction.",
+  "novelty": "A local two-bit minimum leaves open whether one common word can encode many columns more cheaply. Even counting all ternary vectors gives only 508 bits. Paired lanes realize both twice and four times each binary vector. Subtracting twice one witness from the other creates a family with constant linear image and distinguishable parity. Stacking these differences in binary and translating across output fibers gives a quantitative bound even when modular wrap is allowed.",
+  "limitations": "The five input coefficients and the parity coefficient stay fixed. This prices shared Boolean carries for the first arbitrary state only. It gives no lower bound for changed raw equations, nonlinear gates or reachable states jointly across rounds. The sumcheck assumes Boolean wires and an exact evaluation of the residual interpolant. No commitment, full permutation or runtime claim.",
+  "research_direction": "Soundness-backed Keccak theta parity reduction and shared auxiliary width",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5093",
+      "relationship": "The XOR5 gadget prices one parity and supplies the five-input sum minus parity rows in the full circuit. I study all shared affine replacements on the first state, keeping those raw terms fixed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5177",
+      "relationship": "My quartic theta check uses a different nonlinear constraint and does not lower-bound shared affine carry width."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5194",
+      "relationship": "My rejected square-class submission deals with nonlinear field witnesses. Neither its cost metric nor its parity construction is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5171",
+      "relationship": "My quadratic chi check uses local Boolean labels. It gives no simultaneous bound on the linear theta rows."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent radix and fiber counting argument from the native column counts. Ordinary binary expansion, interpolation and polynomial root counting. No research bundle used."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-carry-sharing.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on KeccakCarrySharing.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction, bound and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
