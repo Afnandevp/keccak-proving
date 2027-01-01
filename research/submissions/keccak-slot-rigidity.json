@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Full-width binary polynomial packing for EthLib chi forces separate linear encodings within each product",
+  "claim": "Take positive widths d_j and as many independent binary AND channels as their sum. Two arbitrary encoders each supply one operand of d_j coefficients for every slot j. A joint arbitrary decoder sees the ordinary unreduced polynomial products. Exact recovery on all inputs is possible exactly when every width is at most three. In every solution the encoders coincide and are additive. A partition assigns each slot a block of channels whose words are in bijection with its coefficient vectors. Two inputs agree on that block exactly when their encoded operands agree in that slot. The same decoder computes the nonlinear term of each EthLib chi output across arbitrary states at each bit location.",
+  "novelty": "Moving a projection from one operand to the other turns masking into a partition on inverse labels. Complementing a label and restricting again balances each surviving local bit. At width three, square identities and balance determine even the label of the irreducible quadratic. This forces linearity without a linear encoder or decoder hypothesis.",
+  "limitations": "Full width means total operand width equals channel count on each side. No classification at larger widths, gate count, runtime gain or improved additive width record is claimed.",
+  "research_direction": "Binary polynomial RMFE width and equality structure for independent Keccak chi channels",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2671",
+      "relationship": "Single product width obstruction for additive encoders via monomial rows. We allow arbitrary maps throughout."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3313",
+      "relationship": "Single product and additive encoders, arbitrary readout. Compare the equality of input maps and the interior monomial obstruction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/830",
+      "relationship": "Linearization with additive decoding. No additive map is assumed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4927",
+      "relationship": "Total operand width across several products with additive maps. Here equality at the input-count floor forces a partition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4710",
+      "relationship": "Different product algebra. The products here are ordinary binary polynomials without modular reduction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5346",
+      "relationship": "Earlier work on scalar copies in a field with additive readout. No field division or additive readout here."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/771",
+      "relationship": "Background on linear reverse multiplication-friendly embeddings and interpolation."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the support partition and balanced truth table from unrestricted product collisions. Standard interpolation at zero, one and the leading coefficient gives attainment. No external research bundles."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-slot-rigidity.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on KSR.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
