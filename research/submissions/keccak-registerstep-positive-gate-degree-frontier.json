@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact degree frontier for a witness-free positive Keccak round-constant LFSR gate: cubic gate, no quadratic gate (formal)",
+  "claim": "Contribution.result, anchored on the pinned EthLib Keccak bit model (EthLib.Cryptography.Models.KeccakBits.registerStep and Register). The round-constant LFSR step registerStep shifts the 8-bit register and xors the feedback bit r 7 into bits 0,4,5,6 (the FIPS 202 Algorithm 5 taps), generating every Keccak round-constant bit via rc. (1) An explicit cubic integer gate in the sixteen input/output bits - squared equality penalties on the five pure-shift bits and 1-(1-2t)(1-2a)(1-2b) xor penalties on the three feedback bits 4,5,6 - is zero iff the claimed output register equals registerStep of the input register. (2) Every incorrect claimed output has gate value at least one, so summing the gate over the steps of an LFSR trace gives a nonnegative exact penalty with no witness bits and no cancellation. (3) No quadratic integer gate in the sixteen bits, with arbitrary subset coefficients, is nonnegative on all Boolean input/output registers and zero exactly on correct steps: positivity forces degree exactly three for checking one round-constant LFSR step.",
+  "novelty": "Extension of the merged witness-free positive-gate degree frontiers to a different relation: merged #5190 chi row gate (cubic, no quadratic), #5195 theta-correction gate (cubic, no quadratic), #5203 column-parity gate (sextic, no quintic); open #5289 chi row-weight gate and closed #5283 chi row-parity / #5192 fused double-chi gates are chi-row relations, not the round-constant LFSR. None of these checks registerStep: the relation here is the FIPS 202 Algorithm 5 feedback shift (taps 0,4,5,6) that generates all round-constant bits, the consumer is a witness-free unweighted sumcheck/arithmetization of the round-constant generation trace, and the frontier is cubic exactly because three output bits are xors of the shifted bit with the feedback bit while five are pure shifts. Lower-bound proof: sign-weighted averaging over the eight corners isolating the bit-4 feedback xor (r bits 3 and 7, t bit 4) kills every monomial of degree at most two, since such a monomial misses one of the three corner variables, while any exact positive gate has strictly negative sign-weighted corner sum. Foundation disclosed: merged #2852 round-constant support/distinctness and rho offset bijection, closed #4417 rc period 255 / registerStep bijective - neither states a positive-gate degree bound. Every conjunct is substantive (per-part intro-then-tactic probes simp/decide/omega/rfl/tauto/simp_all/aesop/grind all fail to close any of the three parts, 24/24; canonical pp.all 17754B). Scout 2027-01-01 plain phrases merged+open+closed, no core hit: registerStep gate (0), positive gate registerStep (0), LFSR positive gate Keccak (0), round constant gate verifier (0); 'positive gate' returns only #5289/#5203/#5192/#5195/#5190/#5283 above.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5190",
+      "relationship": "Merged, credited 150: witness-free positive chi row gate, cubic optimal, no quadratic. Different relation here: the round-constant LFSR step registerStep, not a chi row."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5195",
+      "relationship": "Merged, credited 900: witness-free positive theta-correction gate, cubic optimal. Different relation: LFSR feedback shift generating round constants, not a theta correction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5203",
+      "relationship": "Merged, credited 1200: witness-free positive column-parity gate, sextic optimal. Different relation and degree: registerStep cubic frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5289",
+      "relationship": "Open: witness-free positive chi row-weight gate, quartic. Different relation: registerStep, not chi row weight."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2852",
+      "relationship": "Merged, credited 225: round-constant support/distinctness, rho offset bijection. Foundation only; no positive-gate degree bound for registerStep."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4417",
+      "relationship": "Closed: rc period 255, 128 ones, registerStep bijective. No gate/arithmetization frontier."
+    }
+  ],
+  "research_direction": "Keccak round-constant LFSR (registerStep) witness-free positive gate degree frontier: cubic exact, no quadratic",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Extension of merged positive-gate frontiers #5190/#5195/#5203 to the registerStep relation, which scout showed has no gate result; see novelty."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-registerstep-positive-gate-degree-frontier.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Synthesised the exact degree frontier for a witness-free positive gate checking one pinned EthLib KeccakBits.registerStep (explicit cubic gate zero iff claimed output equals registerStep input, margin at least one on every wrong output, and no quadratic integer gate with arbitrary subset coefficients), formalised in Lean 4.36 against pinned registerStep/Register, with local Lean gate, per-part triviality probes 24/24 failing, canonical pp.all 17754B and bundler simulation."
+  },
+  "limitations": "One LFSR step only (trace penalty by summation); integer positive gates on Boolean registers, signed field constraints are a different model."
+}
