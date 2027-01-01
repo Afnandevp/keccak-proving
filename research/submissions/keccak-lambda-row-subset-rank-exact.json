@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact coordinate-separable rank of all thirty-one output-row subsets of the Keccak lambda wiring tensor, from 14 to 65",
+  "claim": "Contribution.result gives the exact coordinate-separable cost of every subset of output rows of the Keccak-f[1600] linear layer, in the grouping that carries the output row in the first mode and leaves the input row as a mode of its own. The object is the exact wiring tensor of the pinned EthLib lambda = pi after rho after theta (EthLib 212d502f: bit model in Proofs/Models/KeccakBits.lean, rho offsets in Hash/Keccak.lean, lambda in Hash/Keccak/Rounds.lean), on singleton inputs. The first conjunct is the characteristic-two contraction identity: the tensor contracts to the EthLib lambda bit at every state and position, so the object measured is the pinned linear layer itself. The modes are X = (output column, input column, output row), Y = input row, Z = (output depth, input depth). The second conjunct states, for every subset Y of the five output rows and every term count r, that the tensor which keeps the rows in Y and zeroes the others admits a decomposition into r coordinate-separable products exactly when |A(Y)| + |D(Y)| is at most r, over every nontrivial commutative ring, where A(Y) is the set of distinct pairs (input column x, rho offset of (x, y)) over x in Fin 5 and y in Y, and D(Y) is the set of distinct depths that those offsets and their successors take; both cardinalities are written out in the statement over the public rhoOffset table, so the exact value for any particular subset is obtained by evaluating them. The third conjunct evaluates the count on the whole state and states that it is 65. The headline statement pins the count in both forms: for the subset tensor itself and for the depth-weighted GKR terminal evaluator of the same subset, the interface the credited ladder uses. The thirty-one individual values follow from the count by kernel reduction and are listed in the auxiliary lemma nSubN_table rather than in the statement, which is kept inside the pilot size limit. The values are: 14 for row 0 and 15 for each other single row; 27, 28, 28, 29, 30, 29, 28, 30, 29 and 29 for the ten pairs; 40 to 44 for the ten triples; 52 to 55 for the five quadruples; and 65 for the whole state. The upper bound is an explicit decomposition with one term per element of A(Y) and one per element of D(Y). The lower bound is a square sub-matrix of the subset tensor whose rows are chosen positions and whose columns are those same classes, which is block lower triangular with identity diagonal blocks, so its determinant is one and it is invertible over every nontrivial commutative ring. There is no hypothesis beyond a nontrivial commutative ring. Because a decomposition of one output row is also a decomposition of the whole tensor supported on that row, the five single-row values add to an upper bound of 74 for the whole state, and the exact 65 is nine below it, so in this grouping an optimal decomposition must share depth classes across output rows.",
+  "novelty": "No credited record gives the exact coordinate-separable rank of an output-row subset of the native tensor in this grouping, and none gives a closed count valid for all thirty-one subsets at once. The credited ladder (#4441, #4528, #4572, #4596) works in the grouping X = (output column, input column), Y = (output row, input row), Z = (output depth, input depth) and gives the interval [60, 72] for the whole tensor; #4739 gives the exact 15, and 14 for row 0, for single output rows; #4867 and #4977 give 29 for the pair of rows 3 and 4 and 30 for the pair of rows 1 and 2. For a single output row the two groupings coincide, because fixing the output row leaves the input row as the whole second mode, so the 15 and the 14 proved here agree with #4739 by construction. For larger subsets the groupings differ and the numbers are not comparable in general; the values proved here happen to agree with #4867 and #4977 on their two pairs, which is stated as an observed agreement and not as a reproduction of their statements. New here: the closed count |A(Y)| + |D(Y)| over the pinned rhoOffset table, matching upper and lower bounds for every subset of output rows, the thirty-one values that follow from it, and the resulting gap of nine between the exact 65 and the row-local bound of 74. Reused, with attribution: the singleton wiring bit, its closed form and the characteristic-two contraction identity are adapted from the CC0 source of #4528 by way of #4739; the coordinate-separable term count and the determinant-of-one certificate pattern are the ladder's, from #4441, #4528 and #4739. Nothing here bounds the rank in the ladder's own grouping, and in particular nothing here improves on the credited 72.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4739",
+      "relationship": "Closest prior work and the direct parent: the exact 15, and 14 for row 0, for single output rows of the native tensor, and the CC0 source from which the wiring bit, its closed form, the contraction identity, the padding and monotonicity lemmas and the terminal-evaluator interface are adapted with attribution. For a single output row its grouping and ours coincide, so our singleton values agree with it by construction. It states nothing about subsets of two or more rows and gives no closed count over the offset table."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4528",
+      "relationship": "Origin of the closed form of the singleton wiring bit and of the characteristic-two contraction identity reused here, and the 72-term decomposition of the unrestricted native tensor in the ladder's grouping. It restricts nothing to output rows, and our 65 is in a different grouping and is not a comparison with its 72."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4441",
+      "relationship": "Origin of the wiring tensor, the coordinate-separable cost model and the depth-weighted GKR terminal evaluator, and of the 75-tap decomposition whose 15 taps per output row give the row-local upper bound. It leaves every exact value open."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4596",
+      "relationship": "Current state of the interval for the unrestricted tensor in the ladder's grouping, [60, 72], by parity-quotient substitution and a Koszul flattening. It does not restrict the tensor to output rows."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4867",
+      "relationship": "Exact 29 for the pair of output rows 3 and 4 in the ladder's grouping. Our table gives 29 for that pair; the agreement is observed, not inherited."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4977",
+      "relationship": "Exact 30 for the pair of output rows 1 and 2 in the ladder's grouping, with the same relationship to our table as #4867."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4715",
+      "relationship": "Exact rank 90 on two output-row blocks of the paired chi-lambda tensor, a different tensor with a nonlinear factor, so neither its value nor its method transfers to the linear layer alone."
+    }
+  ],
+  "research_direction": "Exact coordinate-separable cost of the Keccak linear layer, one structural restriction at a time, as a closed function of the pinned rho offset table.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4739",
+        "title": "Exact coordinate-separable rank of each output-row strip of the Keccak lambda wiring tensor: 15 on four strips and 14 on one",
+        "authors": [
+          "keccak-proving contributors"
+        ],
+        "relationship": "Direct parent. Its CC0 source supplies the unit-factor rank bound, the padding and monotonicity lemmas and the depth-weighted terminal-evaluator interface, adapted here with the unit-factor bound generalized from Fin n to an arbitrary finite index type. Its single-row values 15 and 14 coincide with ours because fixing one output row makes the two groupings the same. Everything about subsets of two or more rows, the closed count over the offset table and both bounds for it are new here.",
+        "priority_evidence": "Merged public PR #4739 carries the single-row values and the source adapted."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4528",
+        "title": "Keccak lambda wiring tensor rank interval sharpened to [41,72]",
+        "authors": [
+          "keccak-proving contributors"
+        ],
+        "relationship": "Its CC0 source supplies the singleton wiring bit, the closed form in which only the depth difference matters, the characteristic-two contraction identity and small index helpers, adapted unchanged in substance. Its 72 is in a different grouping and is not compared with our 65.",
+        "priority_evidence": "Merged public PR #4528 carries the earlier interval and the source adapted."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4441",
+        "title": "Keccak lambda wiring tensor, coordinate-separable cost model and 75-tap decomposition",
+        "authors": [
+          "keccak-proving contributors"
+        ],
+        "relationship": "Origin of the wiring tensor, the coordinate-separable cost model and the depth-weighted GKR terminal evaluator; its 15 taps per output row give the row-local upper bound our 74 is built from.",
+        "priority_evidence": "Merged public PR #4441 carries the cost model and the decomposition."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/EthLib/tree/212d502f4cdecf59985e427a7c31e5a623be5416",
+        "title": "EthLib at the pinned commit: Keccak bit model, rho offsets and lambda",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "The object measured. Proofs/Models/KeccakBits.lean gives theta, rho, pi and rhoOffset, Hash/Keccak.lean gives RHO, LANES and bitIndex, Hash/Keccak/Rounds.lean gives lambda. The statement is written over these functions directly.",
+        "priority_evidence": "Pinned EthLib commit required by Policy v7."
+      }
+    ],
+    "discovery_basis": "Rebuilt the wiring tensor from the pinned step mappings in plain Python and checked every one of its entries against the real EthLib model before any proof was written. The count |A(Y)| + |D(Y)| was then checked exhaustively on all thirty-one subsets, and against the credited values 15, 14, 29 and 30, before formalisation. All 5,308 pull requests on this track and all 1,172 credited slugs were listed locally and searched for every phrasing of the question; no record states a value for three or more output rows or a closed count over the offset table. The search covers this track and the pinned EthLib sources, not the wider tensor-rank literature, where a count of this shape may exist in other notation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-lambda-row-subset-rank-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-lambda-row-subset-rank-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x89e226471397b1a535660305Ff21F337DBA6C095",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code",
+      "model": "claude-opus-5"
+    },
+    "contributions": "Original here: the closed count |A(Y)| + |D(Y)| over the pinned rhoOffset table, its equality with the exact coordinate-separable rank for all thirty-one nonempty subsets of output rows in this grouping, the explicit decomposition giving the upper bound, the block lower triangular certificate with determinant one giving the matching lower bound over every nontrivial commutative ring, the table of thirty-one values, and the gap of nine between the exact 65 and the row-local bound of 74. Adapted with attribution from CC0 sources on this track: the singleton wiring bit, its closed form and the characteristic-two contraction identity from #4528 by way of #4739; the unit-factor rank bound, and the padding and monotonicity lemmas from #4739, with the unit-factor bound generalized here from Fin n to an arbitrary finite index type. The proof was written and machine-checked with Claude Code (Claude Opus 5) by the submitting account, which is responsible for the statement and the proof."
+  },
+  "limitations": "This bounds only the coordinate-separable term count of the linear layer's wiring tensor in one fixed grouping: X = (output column, input column, output row), Y = input row, Z = (output depth, input depth). It says nothing about the ladder's own grouping, where the output row and the input row share a mode, so the 65 proved here is not a bound of any kind on the credited 72 and does not improve it. The headline statement gives the general equivalence and the single value 65 for the whole state; the other thirty values are machine-checked in the bundle as an auxiliary lemma, not as part of the credited statement, The depth-weighted GKR terminal evaluator of #4739 is now a conjunct of the credited statement for every subset, not only an auxiliary lemma. It covers only subsets of output rows; subsets of columns or of depths, and mixed restrictions, are untouched. The chi step and therefore the round function and the sponge are outside it, so nothing here bounds the multiplicative complexity, the AND-gate count, the proving cost or the wall-clock cost of any Keccak circuit; the tensor is the linear layer only. The lower bound needs a nontrivial commutative ring and is proved by one invertible sub-matrix, so it gives no information over the trivial ring and no information about border rank or about approximate decompositions. The thirty-one values are established for the pinned EthLib rho offset table; a different offset table would give a different count from the same closed form, which is proved for the pinned table only."
+}
