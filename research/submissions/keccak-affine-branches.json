@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exactly 136 randomized affine branches for EthLib Keccak-256 final-block validity",
+  "claim": "A 136-byte bit table is valid when some offset from 0 through 135 begins the exact EthLib paddingByte suffix. For any uniform nonempty finite seed space and n predicates per seed closed under ternary XOR, accept if any branch accepts. Perfect completeness for every seed and false acceptance at most 2^-128 for each invalid table force n >= 136. The 136 native suffix predicates are affine and cover exactly. Additionally, for each fixed branch over any finite field of size at least 2^129, a one-variable affine sumcheck on randomly weighted bit mismatches has perfect completeness and error at most 2^-128 with exact terminal evaluation. The reply may depend on all weights before the fresh field point.",
+  "novelty": "Extract one seed avoiding all invalid triples of a small probe family. Two later probes in a branch with an earlier delimiter must agree on its forced suffix. Two four-bit payloads then permit a distinct branch choice at every length despite arbitrary overlap.",
+  "limitations": "Counts alternatives only. The sumcheck fixes the branch before the independent uniform weights. No full permutation, commitment, deployed cost or endpoint privacy claim.",
+  "research_direction": "Keccak GKR input layer and hidden-length padding",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5343",
+      "relationship": "One Boolean hint and degree 69 for membership. Here the resource is the number of overlapping affine alternatives."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5360",
+      "relationship": "Adaptive versus fixed queries for validity. This result allows unrestricted affine tests and bounds the number of branches."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5302",
+      "relationship": "Positive scalar certificates with raw input and length differ from hidden-length recognition."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived a ternary closure obstruction and a two-byte selection argument from the native marker locations. Uses the standard affine cover interpretation of DNF of parities and elementary sumcheck interpolation."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-affine-branches.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on KAB.optimum."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
