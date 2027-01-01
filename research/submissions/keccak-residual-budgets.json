@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact degree budgets for binary residual checks of the EthLib Keccak chi layer",
+  "claim": "For all 1600 sites use x_i=A_(i+1) and y_i=B_i XOR A_i XOR A_(i+2), with cyclic lane indices in each row. These coordinates range freely. A test is a binary algebraic normal form on the error bits B XOR chi(A), accepting at one. Measure its degree by Boolean coefficients on x,y. For every list of m nonnegative degree caps there is a test system accepting exactly the zero error iff m masks cover the sites and each mask size plus its maximum number of disjoint input pairs is within its cap. For a mask use all its subsets as monomials. In fact a single test meets a cap iff every monomial support meets this same matching bound. For any such exact system and any native states, all tests accept iff B equals EthLib chi(A). On distinct nodes of any finite field of order q at least 2^128 times 2m, interpolate the m failure bits at degree at most m. For every such fixed table a correct pair admits a perfect reply. Otherwise at most a 2^(-128) fraction of independent uniform seed and terminal point pairs accept any reply chosen as a function of the seed. The reply has degree at most m, a zero geometrically weighted sum on the nodes and must match the exact table evaluation at the terminal point.",
+  "novelty": "Expanding a residual monomial selects edges for x and keeps y on the other sites. Its extra degree counts selected edges followed by a gap, a matching. Conversely each edge in a matching on a five-cycle has an endpoint forcing that edge into every selection with the same footprint. A competing support cancelling the matching term would strictly contain the original support. Taking a maximal violating support rules this out. Expanding the product of accepting tests now extracts a cover, even when a test crosses rows. Standard graph indicator degree alone prices only the total.",
+  "limitations": "Residual-only binary polynomials without auxiliary variables. The degree is measured after the indicated linear change of Boolean coordinates. No optimality claim for unrestricted equations or raw field witnesses. The weighted sumcheck sends a polynomial and assumes an exact terminal evaluation. No commitment, runtime, full-round or deployment claim.",
+  "research_direction": "Keccak-specific layer reductions and polynomial zerochecks",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/979",
+      "relationship": "The unrestricted total degree lower bound does not allocate heterogeneous budgets. The indicator product is standard background."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1091",
+      "relationship": "Exact one-row unrestricted quadratic cost. My equations must be predicates of the error vector."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4480",
+      "relationship": "Arbitrary quadratic checks cost four per row by graph span and row assignment. Higher-degree residual predicates can span many rows. I classify their supports before applying a product expansion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3940",
+      "relationship": "Counts disjoint input pairs. I use matchings to isolate surviving coefficients in the graph of each predicate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/638",
+      "relationship": "Prices binary cut columns for a folded pair of rounds, a different metric."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4906",
+      "relationship": "A cubic system for two rounds with unrestricted field cells. Here each proposed state is Boolean and only the chi layer is checked."
+    },
+    {
+      "reference": "https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.pdf",
+      "relationship": "Standard polynomial interpolation and random-point identity testing."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent analysis of which disjoint neighbor products survive cancellation under the native chi bit identity. No research bundle dependencies."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-residual-budgets.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on RB.frontier."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
