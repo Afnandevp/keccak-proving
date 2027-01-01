@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact adaptive error and unique 784 × 784 optimum for a two-message sumcheck of sixteen full Keccak-f[1600] traces",
+  "claim": "Let q = 2130706433^5 in characteristic 2130706433. Fix sixteen Boolean traces of 25 states. Cover the 614400 bit transitions by any surjection from an (m+1) × (n+1) grid of area below the characteristic. Choose arbitrary injective field nodes separately on each axis. Contribution.result constructs the two interpolation maps with degree and node guarantees. At each site a is the current bit after theta, rho and pi, c and d are its next two cyclic neighbours, and b is the proposed successor bit after undoing iota. The terminal test on four interpolated values is ((a-b)^2 - (1-c)d)^2. The verifier checks degree at most 4m and grid sum zero for the first polynomial P, then degree at most 4n and grid sum P(x) for the reply M(x), then the terminal equation at (x,y). The score counts accepted ordered challenge pairs, including all local rejection checks. If every EthLib transition and final permutation agrees, some strategy scores q^2. For every other trace the exact maximum over P and arbitrary adaptive M is q·4n + 4m·(q-4n). Every admissible cover has maximum false acceptance count at least 6264q - 3132^2, with equality exactly when m = n = 783. A cover and node assignment of this size exist. The optimal count times 2^142 is strictly below q^2.",
+  "novelty": "This resolves a layout choice that a degree sum alone cannot distinguish. Both 768 × 800 and 784 × 784 cover one Annex C pack with degree sum 6264. Repeating 256 sites in the square saves exactly 4096 accepting pairs on every false trace, with the same number of coefficients. The proof optimizes over all covers, including arbitrary repetition. The count is attained for every fixed false trace and every pair of node sets. A nodal polynomial vanishes at all but one summation node and uses its remaining roots off the grid, so its sum can be scaled to any discrepancy. The second polynomial can be chosen after the first draw. Counting these branches gives the overlap correction that selects the square. A separate completion argument covers replies that fail local checks. No quotient polynomial or random linear combination of the transition errors is needed.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #3185, Bivariate Keccak chi sumcheck exact bad-pair frontier",
+      "relationship": "Counts zeros of one fixed separately cubic residual with a Boolean-square sum. Here an adaptive family of univariate replies checks an entire 16-permutation trace pack, with arbitrary summation domains and a proven optimal choice of their sizes."
+    },
+    {
+      "reference": "keccak-proving PR #5164, Uniform Keccak-f sumcheck from raw states",
+      "relationship": "Uses a positive peak-five gate on raw state reads. Here exact derived bit tables give a unit mismatch, and the new question is the attainable adaptive error over rectangular layouts."
+    },
+    {
+      "reference": "keccak-proving PR #4936, Keccak-f[1600] chi lookup without auxiliary columns",
+      "relationship": "Studies a 32-pole lookup and adaptive error. The present verifier uses a quartic test on four table values and optimizes the two summation domains."
+    },
+    {
+      "reference": "keccak-proving PR #4527, Full Keccak-f[1600] mixed-radix sumcheck",
+      "relationship": "Studies prover scalar counts over twelve and thirteen messages. Here the objective is the exact false acceptance count with two polynomial messages."
+    },
+    {
+      "reference": "keccak-proving PR #4992, Exact balanced triple-fusion schedule frontier",
+      "relationship": "Balances widths of fused chi layers in characteristic two. This proof balances two interpolation axes across all sites of a fixed Boolean trace pack in odd characteristic."
+    }
+  ],
+  "research_direction": "Challenge I-D, interactive KoalaBear^5 witness-table sumcheck for all 24 rounds of one Annex C pack.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Models/KeccakBits.lean#L35-L112",
+        "title": "Keccak on bits",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "The statement uses the upstream State, theta, rho, pi, iota, round and permutation. The proof reduces each Boolean mismatch to the chi expression at lines 75–76 and proves the fold at lines 111–112 from the checked transitions.",
+        "priority_evidence": "Policy v7 pins the Keccak bit model at this exact revision."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/doc/leanvm/body/c-keccak-gkr.tex#L10-L65",
+        "title": "Annex C, Proving Keccak by GKR",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Lines 10–28 give the 24 rounds, 1600 coordinates and two cyclic neighbours. Lines 30–42 group sixteen permutations. Lines 51–65 motivate product evaluation and sumcheck. The theorem keeps the geometry and introduces a different odd-characteristic verifier.",
+        "priority_evidence": "This is the Annex C revision named by Challenge I-D."
+      }
+    ],
+    "discovery_basis": "I compared the supplied deduplication list, existing local contributions, open PR titles and targeted public searches for bivariate, rectangular and two-message work. The closest grid bound concerned a single cubic residual. I derived a two-stage optimum for covers of the complete pack by combining the nonwrapping mismatch count, degree-saturating nodal perturbations and an integer area argument. The search was limited to those records and does not establish global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-pack16-rectangular-sumcheck-optimum.json",
+    "reproduce": "With the pinned Policy v7 tools, run pnp check research/submissions/keccak-pack16-rectangular-sumcheck-optimum.json --lean after placing the bundle at the artifact path."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the full-pack reduction, sharp adaptive count with branch rejection, and unique optimal grid dimensions. All intermediate lemmas are included in the bundle."
+  },
+  "limitations": "The probability interpretation assumes independent uniform field challenges and fixed Boolean traces with exact derived table openings. Constructing or authenticating those openings, binding a commitment, proving padding and applying Fiat–Shamir remain outside the result. This is an odd-characteristic alternative for the Annex C witness geometry. It does not certify the native binary RMFE, deployed verifier or transcript. Optimality concerns dimensions in this quartic rectangular protocol with area below the characteristic. The exact improvement over the tied 768 × 800 layout is small and implies no runtime advantage."
+}
