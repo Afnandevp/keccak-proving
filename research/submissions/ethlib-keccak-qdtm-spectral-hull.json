@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact QDTM Dickson-radical spectral dichotomy, Parseval law, 24-round Chapman-Kolmogorov hull, and 3-round RC[0..2] cancellation for EthLib Keccak",
+  "claim": "Directly over pinned EthLib.Cryptography.Hash.Keccak (theta, rho, pi, chi, iota, round, keccakF, RC, ROUNDS = 24), KeccakQdtmSpectralHull.result proves five exact results in strict Shape A (zero self-definitions and zero decide/Decidable/BEq constants in result.type): (0) direct bit-level row grounding of chi5 to EthLib.Cryptography.Hash.Keccak.chi (forall A y z, row5 (chi A) y z = chi5 (row5 A y z)); (1) exact chi5 QDTM Dickson-radical spectral dichotomy and w_d-stratified collapse: for all dx dy u v : Fin 32, q = qdtm5 dx dy u v and d = ddt5 dx dy satisfy (d = 0 -> q = 0), (d = 2 -> q in {0, +-2}), (d = 4 -> q in {0, +-4}), (d = 8 -> q in {0, +-4, +-8}), (d = 32 -> q in {0, +-8, +-16, 32}) excluding -32, and globally q in {0, +-2, +-4, +-8, +-16, 32}, proved algebraically via the Dickson quadratic-form radical K subseteq V (q^2 in {0, d * 2^k} with k >= 1 for dx != 0); (2) exact QDTM Parseval / Frobenius conservation: for all dx dy : Fin 32, sum_{u,v < 32} qdtm5(dx, dy, u, v)^2 = 1024 * ddt5(dx, dy), proved algebraically via Fourier indicator orthogonality; (3) exact multi-round (forall R : Nat) and full 24-round EthLib.keccakF Chapman-Kolmogorov QDTM composition and hull decomposition: keccakRounds 24 A = keccakF A, 2^(1600*R) * qdtm1600 (keccakRounds R) dx dz u w = qdtmChain R dx dz u w (transferring each iota step via sgn(<v, RC[k mod 24]>)), specialization to 24-round keccakF at (u, w) = (0, 0), and the exact qdtmComp hull split separating the Markov (v = 0) sum from the non-Markov (v >= 1) interference sum; and (4) an explicit 3-round EthLib Keccak RC[0..2] destructive-interference trail witness (d0, d1, d2, d3, u1 : State) with u1 != 0, <u1, RC[0]> = 1, strictly positive DDT across all 320 5-bit rows in rounds 0, 1, and 2, exact zero cancellation between the RC[0]-signed u1-mediated 4-row QDTM product and the Markov DDT product, and universal impossibility of the 3-round differential trail d0 -> d1 -> d2 -> d3 over every State A.",
+  "novelty": "Advances Beyne-Rijmen fixed-key quasidifferential analysis of EthLib Keccak beyond single-layer support counts (#5004) and 1-to-3-round magnitude/coset bounds (#5066) with four new algebraic theorems unified in one self-contained Shape A bundle: (1) an algebraic Dickson-radical proof of the exact chi5 QDTM value spectrum {0, +-2, +-4, +-8, +-16, 32} stratified by DDT weight d in {0, 2, 4, 8, 32} (ruling out -32 and non-square d * 2^k entries); (2) an algebraic Parseval / Frobenius conservation law sum_{u,v} q^2 = 1024 * ddt5(dx, dy) derived from general N-bit Fourier orthogonality; (3) exact forall-R and full 24-round EthLib.keccakF Chapman-Kolmogorov QDTM matrix composition with explicit v = 0 Markov vs v >= 1 interference hull decomposition; and (4) a concrete 3-round RC[0..2] destructive-interference trail witness proving that a globally Markov-positive 3-round EthLib Keccak trail is completely annihilated to zero by a single nonzero mask u1 with <u1, RC[0]> = 1.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #5004 (ethlib-chi-qdtm-frontier: Exact Beyne-Rijmen quasidifferential transition matrix support and active-row fan-out frontiers for EthLib Keccak chi and chi^-1)",
+      "relationship": "Prior single-layer QDTM work: #5004 classifies nonzero QDTM support cardinalities |S_Q(dx, dy)| and active-row fan-out frontiers for isolated chi and chi^-1, whereas this work proves the exact algebraic Dickson-radical value spectrum {0, +-2, +-4, +-8, +-16, 32} stratified by ddt5, exact Parseval energy conservation, full 24-round Chapman-Kolmogorov composition, and a 3-round RC[0..2] destructive-interference witness."
+    },
+    {
+      "reference": "keccak-proving PR #5066 (ethlib-keccak-qdtm-composition-fixed-key: Multi-round EthLib Keccak chi QDTM bounds, active-row floors, 4,096-transition classification, and global 9:1 RC[ir] Markov-failure law)",
+      "relationship": "Prior multi-round QDTM work: #5066 proves magnitude bounds |QDTM| <= DDT, active-row floors, 4,096-transition classification, and a per-round 9:1 RC[ir][0] Markov-failure law, whereas this work establishes the exact Dickson-radical spectral dichotomy, exact Parseval conservation, the exact forall-R and 24-round EthLib.keccakF Chapman-Kolmogorov hull decomposition, and a concrete 3-round RC[0..2] destructive-interference impossibility witness."
+    }
+  ],
+  "research_direction": "Exact EthLib Keccak QDTM spectral dichotomy, Parseval conservation, 24-round Chapman-Kolmogorov hull, and 3-round RC[0..2] cancellation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked MuncleUscles/keccak-proving PRs #5348-#5362 and upstream/research on 2027-01-02; zero prior or open PRs formalize the chi5 Dickson-radical QDTM spectral dichotomy, exact QDTM Parseval conservation, 24-round EthLib.keccakF Chapman-Kolmogorov hull decomposition, or this 3-round RC[0..2] destructive-interference trail witness."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-keccak-qdtm-spectral-hull.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-keccak-qdtm-spectral-hull.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ec86ff8f90f8f4eaada553c4c8a5fc5189fcaf8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-neon",
+      "harness": "opencode"
+    },
+    "contributions": "Self-contained Lean 4.36.0 algebraic formalization directly over EthLib.Cryptography.Hash.Keccak.State: general N-bit Fourier orthogonality and Parseval conservation, quadratic-form Dickson-radical dichotomy specialized to chi5, exact forall-R and 24-round EthLib.keccakF Chapman-Kolmogorov QDTM composition with Markov/non-Markov hull split, and an explicit 3-round RC[0..2] destructive-interference impossibility witness in strict Shape A with zero self-definitions and zero source import headers."
+  },
+  "limitations": "The exact 24-round Chapman-Kolmogorov identity and v = 0 vs v >= 1 hull decomposition are symbolic identities over 2^1600, while the concrete destructive-interference impossibility witness covers 3 rounds (RC[0..2]); deriving tight quantitative upper bounds on the full 24-round non-Markov interference sum across arbitrary differential trails remains open."
+}
