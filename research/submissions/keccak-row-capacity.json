@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact capacity of five modular sums with vanishing top coefficient for EthLib χ rows",
+  "claim": "At p = 2130706433, exactly 5326766080 independent χ rows fit five prime-field sums. Each position and coordinate may use a different function of the ten proposed input and output bits with zero alternating sum, as holds below multilinear degree ten. Simultaneous zero must be equivalent to every output equaling χ. The row map agrees with every EthLib χ row. Five buckets of 1065353216 rows attain the bound with a common natural-valued table. For any bucket padded to 2^30, a 30-round degree-at-most-ten sumcheck in a field of size p^5 and characteristic p has perfect completeness and false acceptance at most 2^-128 against arbitrary history-dependent messages with independent uniform draws and exact terminal folds.",
+  "novelty": "Expand the exact modular zero indicator into 5(p−1) affine factors. Signed summation kills each term that touches a position fewer than twice, yet the accepted graph has signed mass (−8)^N. This forces a per-position charge even with modular cancellation. For attainment cancel the graph moment with eight disjoint rows. The converse is the advance. Earlier internal mask grouping could also attain this count by bucketing.",
+  "limitations": "Fixed independent Boolean pairs. Additive row checks only. The proof prices neither commitments nor circuit runtime. The soundness theorem is per bucket with exact folded reads. No chaining, Fiat-Shamir or cubic optimality claim.",
+  "research_direction": "Soundness-backed Keccak layer sumcheck reductions",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5261",
+      "relationship": "Same author. Coordinate peak two for five nonnegative cubics does not bound arbitrary position-dependent modular sums."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4989",
+      "relationship": "Unweighted positive checks give a no-wrap criterion. Here the converse allows wraparound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5176",
+      "relationship": "Same author, rejected. A scalar peak-eight cubic does not address simultaneous modular capacity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5190",
+      "relationship": "Local positive degree and global modular batch capacity are different metrics."
+    },
+    {
+      "reference": "https://math.colgate.edu/~integers/v102/v102.pdf",
+      "relationship": "Weighted Davenport methods motivate comparison with prescribed multiples. The allowed values here can vary by position."
+    },
+    {
+      "reference": "https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.pdf",
+      "relationship": "Standard sumcheck and the first false claim argument."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the charge from alternating row moments and the attaining table by balancing the signed χ graph. No prior research bundles used."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-row-capacity.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on RC.capacity."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
