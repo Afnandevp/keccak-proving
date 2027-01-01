@@ -1,0 +1,105 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Full Keccak-256 over an ordered private subset of fixed-width records with shared count and switch wires",
+  "claim": "One chronological XOR/AND bank hashes the stable subsequence of retained records. There are R = 2^d records of W = 2^r bytes each and N = RW bytes of capacity. Only one keep wire and the W data bytes per record are needed on entry. They may be correlated or computed from earlier products. No ranks, length, permutation, padding or Keccak oracle is supplied. The theorem preserves all earlier wires and equates the 32-byte squeeze to EthLib keccak256 of filterMap followed by byte concatenation. The additional binary AND budget is ((3 + 8W)dR)/2 − (R − 1) for counting and routing, plus 36,992 + 38,656 floor(N/136) + 9N + d + r + 1 for the private-length hash. For sixteen optional 32-byte fields this gives 8,273 ANDs for routing and counting, 157,578 for hashing, 165,851 total. The budget covers every input mask, including empty and full, in one circuit.",
+  "novelty": "The closest submission #4614 has a parity-based byte router and charges Keccak permutations as primitive calls. We give a different offset-based construction for records with one flag per field, proving an end-to-end count in the same bit-level bank. The local invariant puts retained bytes of each record together at their global rank modulo the subtree size. At a join, the count at the midpoint determines the destination half of every occupied lane. The low and high threshold of a residue share a product, so a half of size m costs m−1 threshold products. One switch bit then drives all 8W payload differences for both outputs. The required byte length comes from shifting the computed record count. A virtual-register substitution transfers #3284 to these nonlinear data and count wires without introducing any new primary inputs. At 512 bytes, applying the published byte router literally to repeated flags would budget 20,736 routing ANDs. This construction budgets 8,273 for sixteen word decisions. Stable offset compaction itself is prior work. The contribution is its concrete shared Boolean controls and the typed full Keccak circuit proof.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4614",
+      "relationship": "Closest result. Private byte deletion with a parity router, occupied-prefix flags and primitive permutation calls. We handle grouped decisions via midpoint rank controls, derive the length and charge all products in a full circuit."
+    },
+    {
+      "reference": "https://cypherpunks.ca/~iang/pubs/oblivshuffle-ccs22.pdf#page=4",
+      "relationship": "Sasy, Johnson and Goldberg give stable compaction by offset and conditional exchanges. We formalize a power-of-two variant using global count residues, shared threshold products, whole-record switches and an EthLib digest."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3284",
+      "relationship": "Direct verified dependency. Compiles a prefix with externally affine length and data. Here both may depend on intermediate gate outputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3544",
+      "relationship": "Contiguous windows with affine lengths. I adapted the bank substitution lemma from this earlier submission to transfer the compiler to a register containing the computed count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2571",
+      "relationship": "Builds a shared permutation bank for prescribed message layouts. The kept subset here varies with the input."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/784",
+      "relationship": "Source of the chronological Main.A gate model and the final digest readout circuit, used transitively through #3284."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5362",
+      "relationship": "Routes writes into a fixed memory strip. Here omission changes every later record rank, with no write history or supplied address."
+    }
+  ],
+  "research_direction": "I. End-to-end multiplicative cost of Ethereum Keccak-256 for an ordered private subset of fixed-width fields.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4614",
+        "title": "Prove one Keccak-256 circuit for every private byte-deletion mask",
+        "authors": [
+          "nazma87786"
+        ],
+        "relationship": "Prior public byte-deletion result. I compared the Plan model, cost formula and filteredHash theorem. No code dependency.",
+        "priority_evidence": "Public Keccak PR #4614 opened 2026-12-26. The GitHub theorem and description supply the comparison even though intake did not credit the submission."
+      },
+      {
+        "reference": "https://cypherpunks.ca/~iang/pubs/oblivshuffle-ccs22.pdf#page=4",
+        "title": "Fast Fully Oblivious Compaction and Shuffling",
+        "authors": [
+          "Sajin Sasy",
+          "Aaron Johnson",
+          "Ian Goldberg"
+        ],
+        "relationship": "OROFFCOMPACT is prior art for offset routing. The present proof prices the control logic in a binary gate bank and composes it with actual Keccak-256.",
+        "priority_evidence": "ACM CCS 2022, Figure 1."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3284",
+        "title": "One EthLib Keccak-256 circuit for a private binary byte length across any number of rate blocks",
+        "authors": [
+          "JoshMelton"
+        ],
+        "relationship": "Invokes PrivateLength.result on the virtual register and proves equality with the selected EthLib message.",
+        "priority_evidence": "Credited pr-3284-dc6ef9ba1bcf-27e72a64b781."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3544",
+        "title": "One Keccak-256 circuit for variable offsets and lengths with shared address selection",
+        "authors": [
+          "JoshMelton"
+        ],
+        "relationship": "Reuses my earlier WindowHash.transfer proof of chronological substitution. The earlier window compiler theorem is not assumed.",
+        "priority_evidence": "Credited pr-3544-31c654d4aa5c-ae69639bd32c, bundle 7b4415a0ede1ff3e8aa0aa0ada83c9ee87c7fd3a6fef5be15250edeea8dcd381."
+      }
+    ],
+    "discovery_basis": "Reviewed track guides, credited bricks, evidence index, open PRs, merged claims and GitHub issue searches including compaction and filterMap. The broader search found #4614. Compared its public artifact and the published offset method with the record construction. This review cannot exclude concurrent work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-stable-compaction.json",
+    "reproduce": "Run pnp check research/submissions/keccak-stable-compaction.json --lean with the pinned Keccak Policy v7 client. Check StableKeccak.result. Its dependency closure is #3284, #2571 and #784."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3284-dc6ef9ba1bcf-27e72a64b781",
+      "use": "Use PrivateLength.result on a virtual register containing compacted records and binary count wires. Substitute both inputs into the same chronological gate bank.",
+      "importance": "This supplies the full EthLib sponge, dynamic padding, length checks, and digest selection with all permutations accounted for."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Used Codex to formalize the midpoint control invariant, threshold sharing, counter and record routing recurrence, and the transfer from virtual count and payload bits to the EthLib digest. The bank transfer proof is from my #3544. Direct formal dependency #3284."
+  },
+  "limitations": "The record count and common byte width are public powers of two. The keep decision is per record. The hash is over raw concatenation with no delimiters. ANDs are binary and XOR, complements, constants and fanout are free. Earlier products are charged separately as start. The numerical comparison is to direct application of the stated byte budget in #4614. It does not rule out adapting that router to wider types. This is an upper bound, with no optimality, wall-clock, side-channel or protocol security claim."
+}
