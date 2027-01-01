@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak GKR: compact 54-byte CPU input-window fold, exact 72-to-56 column budget and opening preservation",
+  "claim": "The pinned EthLib Keccak depth-12 two-checkpoint state and spare columns are read in the exact native 64-row byte transpose order. The theorem proves the actual 27-word input layout (32 windows) has precisely 54 structurally live byte columns in nine slots; deleting zero-weight bytes and padding only to eight-byte groups preserves every weighted step sum for arbitrary public checkpoint and spare bits and arbitrary word weights and monomial scaling. Packed fold capacity is at most 56 columns versus 72 at full structural support, independent of field values.",
+  "novelty": "The merged #4841 changes slot-slice accumulation ownership, #5127 changes the later step-sumcheck tensor, and #5077 optimizes construction of word-window weights; none compacts the actual caller input weight channel before BitFold. The native source groups full slots, so 18 structurally zero byte columns are evaluated or table-prepared in a dense 72-column input fold. The compact schedule packs only live byte columns and uses at most two zero padding bytes at full support (32+16+8). On the pinned native Rust code, byte weight generation, BitFold and field arithmetic remain unchanged. Positive replay: exact window records, 30 actual input-weight profiles with 168,960 identical field values, 5 complete opening-routine comparisons with 11,856 identical proof bytes. Paired alternating 9-trial stage median speed ratios on random nonzero word challenges: {'512': 1.803, '1024': 1.142, '2048': 1.262, '8192': 1.304, '16384': 1.237}. Zero and unit challenges are also tested. The compact variant narrows table payload and byte-fold work, not the physical whole-slot reads or the proof protocol.",
+  "research_direction": "I-D: exact Keccak GKR CPU input-word opening attributed to native q_keccak windows and byte-column contraction",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5077",
+      "relationship": "Word-window weight generation; here we compact the ensuing actual byte-fold consumer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4841",
+      "relationship": "Slot-owned final slice accumulation, not the CPU input-weight channels."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5127",
+      "relationship": "Step-sumcheck weight tensor after step sums, not active byte-column preparation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3796",
+      "relationship": "Shared equality lookup table for a prior pack opening; not the native 27-word CPU input layout."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/crates/prover/keccak_gkr/src/open.rs",
+      "relationship": "Exact native step_sums and opening routine."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/crates/verifier/src/keccak.rs",
+      "relationship": "Actual 27-word input_window map verified by the native replay."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Models/KeccakBits.lean",
+      "relationship": "Pinned bit-model state checkpoints appear in the theorem."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Inspected the native CPU input windows and BitFold consumer; extracted exact layout records, proved byte support and pruning/zero-padding equivalence, and replayed the proposed fold on real native Keccak committed states."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-gkr-input-byte-compact.json",
+    "reproduce": "pnp check research/submissions/keccak-gkr-input-byte-compact.json --lean; append BEGIN POSITIVE RUST block in the artifact to pinned crates/prover/keccak_gkr/src/open.rs and run cargo test --locked --release -p keccak_gkr --lib compact_bytes_replay::exact_compact_bytes_replay -- --nocapture --test-threads=1."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "OpenAI",
+      "harness": "Codex",
+      "effort": "high"
+    },
+    "contributions": "Extracted native input windows, proved full-layout byte pruning and exact readout, constructed compact fold and ran positive native equivalence."
+  },
+  "limitations": "The proof models XOR field addition at the 192-bit representation and treats monomial scaling as the same arbitrary operation on both sides. It proves the exact state/byte weighted sums and zero padding, not implementation threading or a new cryptographic soundness theorem. Restated counts are at full support, cancellations may lower either count. Timing is isolated block-weight step sums, hardware-dependent, and does not establish end-to-end speedup. The unchanged full opening was replayed on positive committed states with sampled weights (not a deployed-code security claim). No cryptanalysis or vulnerable behavior is claimed."
+}
