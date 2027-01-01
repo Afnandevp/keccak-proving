@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "107 bits are optimal for one-edge parity recovery in an octic sumcheck of EthLib θ",
+  "claim": "Each of 320 column parities is recovered either from the advice word alone by any fixed function or by XORing one fixed advice bit with one fixed adjacent-pair difference on the native correction cycle. For all parity vectors, all realized by states, any such encoder needs at least 107 bits and the explicit encoder attains 107. For 24 arbitrary state pairs a surjective 16-bit routing of eight-sign checks gives zero total exactly for native θ outputs with those 24 advice words. For a field of order q = 2130706433^5 and characteristic 2130706433 the honest game accepts every tape. With false outputs and any fixed advice, legal adaptive sumcheck messages accept at most 128/q of independent uniform tapes, at most 2^(-128).",
+  "novelty": "A shared nonsystematic bit can assist at most two sites. At unit vectors its support must differ from each assisted singleton by an edge. A singleton has two neighbors and a triple cannot contain a triangle. Encoding the remaining uncertainty then costs at most twice the advice width. Three-site blocks attain the bound and adjacent decoded parities check every output row including wraparound.",
+  "limitations": "Optimality is per layer within this recovery rule only. The degree ceiling rises from four in #5177 to eight. Exact folded reads, fixed Boolean data and surjective routing are assumed. No commitment cost, round linkage, Fiat-Shamir or runtime result.",
+  "research_direction": "Soundness-backed Keccak layer sumcheck reductions",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1980",
+      "relationship": "The direct width obstruction considers checks without advice. Here the encoder can be any Boolean map."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5172",
+      "relationship": "Same author. Quartic paired checks use 480 advice bits per layer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5177",
+      "relationship": "Same author. Quartic shifted-count gates use 320 bits per layer. The new degree-eight check makes a different trade-off."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5260",
+      "relationship": "Same author. The integer carry representation concerns exact column sums rather than parity recovery from output differences."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5194",
+      "relationship": "A product budget for field witnesses differs from the Boolean advice metric."
+    },
+    {
+      "reference": "https://users.fmf.uni-lj.si/klavzar/preprints/Sierpinski%20domination%20revised.pdf",
+      "relationship": "Ordinary cycle domination explains the systematic cover. It does not constrain nonsystematic encoding."
+    },
+    {
+      "reference": "https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.pdf",
+      "relationship": "Standard sumcheck and polynomial root counting."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the native rotation cycle and the five plus two plus one sign budget. Independent Boolean support and counting proof, standard sumcheck, pinned EthLib and Mathlib only."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-cycle-advice.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on CA.optimal."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
