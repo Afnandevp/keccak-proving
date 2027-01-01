@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Joint EthLib χ packing over binary fields of degree at least six needs total degree at least twice the channel count",
+  "claim": "Let E be one binary linear encoder from k bits into any finite product of binary extension fields of degrees at least six. Let D be a joint binary linear decoder. For every family of k EthLib states, encode the complemented low bits of lane one and the low bits of lane two separately with E, then multiply componentwise. Suppose D returns the low bits of lane zero after χ XOR their original values. Then D(E(x)E(y)) is the coordinatewise product for all binary x,y, and twice k is at most the sum of field degrees. Four degree-seven observations thus carry at most fourteen channels, versus sixteen by separate rounding.",
+  "novelty": "A minimal support with excess dimension forces equality on every active reader support. Overlapping equality sets glue. On a minimal intersection, two inverse reader lifts must leave a common invisible vector because two binary conditions cannot exhaust the available projection in a large field. This loses a dimension on each disjoint component without assuming component independence or any invertible input word.",
+  "limitations": "Common linear encoder and joint linear decoder. Counts field dimensions only. No attainment, unrestricted polynomial width, asymmetric encoder, small factor or runtime claim.",
+  "research_direction": "Binary RMFE packing for Keccak χ",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5274",
+      "relationship": "My earlier result allows separate encoders and charges the sum of rounded half degrees. Its support refinement prices one input column. The new result removes all rounding for a common encoder on fields of degree at least six."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/93",
+      "relationship": "Excludes savings on one irreducible field of degree at least seven by normalizing a nonzero input word. A word can vanish on some factors here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/154",
+      "relationship": "Treats one even and one large odd factor with a common encoder. The present bound covers any number and parity pattern of large factors."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/254",
+      "relationship": "Uses saturation on a designated even field. No such hypothesis here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/351",
+      "relationship": "Considers a saturated pair of even fields. I allow joint codes without prescribed saturated blocks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/537",
+      "relationship": "Column coverage bounds require local ranks for their strongest conclusions. No covering pair assumed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3639",
+      "relationship": "Single-field obstruction even for asymmetric encoders. The mixed-field proof works with inverse reader maps on an annihilator."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4927",
+      "relationship": "Prices unreduced polynomial products. I instead count dimensions of field observations."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the rank of a decoder pairing on two sextic factors. Localized its annihilator on intersecting supports and compared inverse multiplication maps. No external research bundles or reused research proof."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-residue-core.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on ResidueCore.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the mathematical argument and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
