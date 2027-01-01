@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "A 141-bit witness floor for positive quadratic byte checks of EthLib Keccak-256 padding",
+  "claim": "For n positive independent one-block jobs, consider an integer test on scalar bytes with nonnegative values and an existential zero witness exactly for correct padding at each length 0 through 135. On the restriction with the final output byte correct, assume the common second-difference law in PM.result, proved there for sums of products of wires with fixed slopes. This includes joint quadratics even with cross-job terms. At length 135 each fixed witness covers at most 2^(945n-6) of the 2^(1080n) payloads. Thus even shared payload-dependent advice needs at least 135n+6 bits, giving 141 for one job. Separately, a quadratic check uses 2295 bits per job and has peak at most 44030286. For 48 jobs, six adaptive sumcheck rounds with exact folded evaluation have perfect completeness and error at most 12/q, below 2^(-128), for q=2130706433^5 in that characteristic.",
+  "novelty": "A repeated witness makes the curvature at the integral midpoint nonpositive. Moving a delimiter to the last changed byte forces positive curvature in the same direction under another witness. A partition by parity and two-point sets keeps both translations legal. Rescaling at one distinguished site gains six bits. The proof allows an arbitrary witness on each payload and does not assume local tests or unique witnesses.",
+  "limitations": "The lower and upper bounds differ. The final raw byte is unused. The lower bound allows fixing it and setting the final output byte correctly. It does not cover changing the data quadratic part with the advice, bitwise data variables or signed modular cancellation. The game assumes fixed in-domain inputs and exact terminal reads. No commitment, digest or runtime claim.",
+  "research_direction": "Soundness-backed pad10*1 sumcheck reductions for EthLib Keccak-256",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5174",
+      "relationship": "Same author. Peak bound for balanced local bit penalties. Here bytes are scalar inputs and mixed terms can couple every job."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5180",
+      "relationship": "Same author. Two added bits for cubic length selectors in a quartic check. The present witnesses can vary with every byte."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5182",
+      "relationship": "Same author. Padding-marker interpolation at degree four with quintic residuals. No selector interpolation is assumed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5197",
+      "relationship": "Same author. Fixed additive byte measurements with postprocessing use a different cost metric."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5260",
+      "relationship": "Same author. Shared advice for exact theta integer sums uses a different counting argument."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1404.6535",
+      "relationship": "Background on quadratization with auxiliary bits. Our nonzero penalties are unspecified."
+    },
+    {
+      "reference": "https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.pdf",
+      "relationship": "Standard sumcheck protocol and root bound."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the interior delimiter 1 and an integral midpoint partition. Independent proof with pinned baseline imports. Standard sumcheck reasoning as in earlier work by this author."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-padding-midpoints.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on PM.result."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
