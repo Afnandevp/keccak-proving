@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Optimal 30-row packing and a two-challenge sumcheck with ten terminal evaluations for 24-round Keccak-f[1600] over KoalaBear^5",
+  "claim": "Contribution.result works over every finite field K of characteristic p = 2130706433 and order q = p^5. It constructs separable scalar weights that inject a 5 by 30 Boolean array into K. Every injective encoding of n whole five-bit rows into K has n <= 30, even with nonlinear encoding. For 1 <= m <= 252062, put D = 256m. Take any m traces of 25 EthLib states, any bijective layout of the 24 times 320 rows per trace into D groups of 30, and two grids of lengths D and 30 with distinct nodes within each. The grids may overlap. The verifier uses interpolated bits of lambda of the incoming state and iota of the outgoing state. A trace batch is valid exactly when every transition is the EthLib round and every final state is keccakF of its initial state. Valid batches have a unique quotient of degree at most D-2 admitting a response family accepted everywhere. Otherwise, for every such degree-bounded first message Q and every second message function M of the first challenge t, the verifier accepts at most (2D-2)q + 58(q-D) pairs out of (q-D)q. The proof bounds this count times 2^128 by the denominator. The first challenge excludes the D nodes. The second ranges independently over K. The terminal equation uses five evaluations of each of the two interpolated witness tables at that pair.",
+  "novelty": "Undo iota on the proposed next state and move the current chi input bit to that side by XOR. Equality of two Boolean words now compares a+d-2ad with (1-b)c, both quadratic. Pack thirty whole rows using powers of two inside each prime-field coordinate and five independent basis vectors across columns. This removes a random equation-batching challenge. A vanishing polynomial handles groups of rows across all rounds. A degree-58 weighted sumcheck then eliminates the thirty-row index. Sharing the cyclic chi neighbors leaves ten scalar table evaluations. The proof derives both the exact whole-row capacity and a count for adaptive second messages from the same packing.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Hash/Keccak/Rounds.lean#L24-L108",
+      "relationship": "Supplies the executable round decomposition and the connection between sequential rounds and keccakF."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/doc/leanvm/body/c-keccak-gkr.tex#L12-L80",
+      "relationship": "Annex C lines 12, 42 and 65 motivate the layer interface and use packs of sixteen with Boolean position sumchecks. Here a fixed Boolean trace is checked on two interpolation grids over an odd field."
+    },
+    {
+      "reference": "keccak-proving PR #4936",
+      "relationship": "Uses a 32-pole chi lookup and LogUp sumcheck over the 24-round trace. This construction uses a quadratic comparison and a quotient, with no lookup denominators."
+    },
+    {
+      "reference": "keccak-proving PR #5310",
+      "relationship": "Uses a 264-step root-counting reduction. This construction counts a pair of challenges with a degree-58 response chosen after the first draw."
+    },
+    {
+      "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Lagrange.lean",
+      "relationship": "Provides interpolation at injective nodes and the monic nodal polynomial. The packing and verifier soundness arguments are proved in the bundle."
+    },
+    {
+      "reference": "keccak-proving PR #5022",
+      "relationship": "Checks raw Boolean states with a degree-23 unweighted sumcheck and a larger batch range. This reduction uses derived pre-chi and post-chi tables and optimizes full rows per scalar and challenge count."
+    },
+    {
+      "reference": "keccak-proving PR #4836",
+      "relationship": "Uses a square sumcheck with 25 draws and one affine read for 512 calls. The present two-draw design spends ten terminal values and a quotient whose size grows with the batch."
+    },
+    {
+      "reference": "keccak-proving PR #5164",
+      "relationship": "Uses a positive penalty on raw trace bits. Injectivity here separates two Boolean arrays at each node, so acceptance needs no global bound on integer penalty accumulation."
+    }
+  ],
+  "research_direction": "I-D interactive sumcheck for 24-round EthLib Keccak-f[1600] witness tables over KoalaBear^5.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Hash/Keccak/Rounds.lean#L24-L108",
+        "title": "EthLib proofs for runs of Keccak rounds",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Provides rounds_add, rounds_one, keccakF_eq_rounds and round_eq_lambda for the trace argument.",
+        "priority_evidence": "EthLib revision 212d502f is pinned by the track policy."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/doc/leanvm/body/c-keccak-gkr.tex#L12-L80",
+        "title": "Proving Keccak by GKR, Annex C",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Motivates checking batched chi equations by reducing them to a small number of table evaluations.",
+        "priority_evidence": "The track describes the protocol at revision d3228718."
+      }
+    ],
+    "discovery_basis": "Derived the layout from the 30-bit capacity of a prime-field digit, the five cyclic columns and 7680 rows per permutation. The quotient and adaptive weighted sumcheck were developed for this layout. Compared the supplied 300 PR summaries, titles of PRs 5302 through 5354, eight closely related PR descriptions, selected earlier track records and Annex C. Summaries can omit details. No claim of exhaustive priority outside that search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-thirty-row-quotient-sumcheck.json",
+    "reproduce": "open-agent check research/submissions/keccak-thirty-row-quotient-sumcheck.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Constructed the whole-row encoding and two-stage verifier, proved the encoding bound, established the EthLib trace equivalence and counted accepting challenge pairs in Lean."
+  },
+  "limitations": "The theorem assumes fixed Boolean EthLib traces and evaluates the derived tables exactly. A deployment must authenticate those ten evaluations, including their link to the trace, and enforce the first message degree and timing. The result covers the interactive reduction only. It excludes commitment errors, Fiat-Shamir, padding, the binary RMFE implementation and any claim of equivalence to the deployed Annex C verifier. The quotient has up to D-1 coefficients. The capacity bound concerns injective encodings of arbitrary whole rows. It does not lower-bound all possible verifiers or establish tightness of the soundness estimate."
+}
