@@ -1,0 +1,99 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak-256 snapshots after unaligned 32-byte writes with 2,254 ANDs per update",
+  "claim": "WordFanout.result constructs one XOR/AND circuit for EthLib Keccak-256 queries on any public prefixes of a list of private 32-byte writes. A private 128-byte strip fits in the input and in the 14-bit address space. Each unaligned write fits the address space. The reference updates an array in address order, clipping at memory size. Snapshot times and read offsets within the strip are public. The base, starts, payload bits and d-bit lengths can be correlated affine functions of the original input. One initial routing charge covers the strip. Each write then costs at most 2,254 ANDs across all reads. Each digest on a slice of capacity N costs 36,992 ANDs if its clipped length is constant, and at most 36,992 + 9N + d otherwise. The theorem relates every 32-byte squeeze to keccak256 of the actual extracted memory. All digest state bits are affine over the same final bank.",
+  "novelty": "#4819 maintains private single-byte writes. Expanding a word into 32 such writes would require affineness of all incremented starts, which is not supplied by affineness of the original address. Instead, two opposite one-hot decoders cover all 159 overlapping displacements for 146 + 52 ANDs. The five word-rotation controls and 128 byte-enable signals are XORs of subsets of these indicators. A conditional rotation by stride s has s cycles. In each cycle the XOR of all gated differences vanishes. Recover its last difference for free, costing 8(32-s) products. Across strides 1, 2, 4, 8 and 16 this is 1,032 ANDs. Fan out the rotated word four times. At every enabled destination the source index is in [0,31], so matching it modulo 32 suffices, including at either clipped edge. Updating 128 bytes costs another 1,024. An ordinary five-stage word rotation with the same decoder and final selection uses 2,502 ANDs in total. The cycle argument saves 248. The proof then preserves the entire history and composes every read with the pinned digest circuit.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4819",
+      "relationship": "Closest prior result and direct dependency. Its private single-byte updates, selectWrites and snapshot hash composition supply the common bank. This circuit handles a 32-byte word from one affine start and proves a new word-routing bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3544",
+      "relationship": "Provides the initial variable-offset routing and affine substitution machinery, inherited via #4819. We also need a displacement-dependent cyclic permutation for every private payload."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3284",
+      "relationship": "Supplies the variable-length Keccak circuit inherited through #3544. The private write layer precedes the digest steps."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2571",
+      "relationship": "Supplies shared sponge and mask operations in the pinned proof chain. The new sharing is across the four uses of a rotated word."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/784",
+      "relationship": "Provides the one-block 36,992-AND readout used by the inherited hash circuit. The new cost bound is for updating the preimage."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4181",
+      "relationship": "Sparse demanded positions on a fixed register. Here the same positions may be read from different chronological versions of the input."
+    }
+  ],
+  "research_direction": "I. Multiplicative complexity of EthLib Keccak-256 on private, partially overwritten memory snapshots.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4819",
+        "title": "One Keccak-256 circuit for overlapping reads at different times in a private write history",
+        "authors": [
+          "JoshMelton"
+        ],
+        "priority_evidence": "Credited Keccak Proving PR #4819 is in the pinned proof chain.",
+        "relationship": "Closest prior result and direct dependency. Its private single-byte updates, selectWrites and snapshot hash composition supply the common bank. This circuit handles a 32-byte word from one affine start and proves a new word-routing bound."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3544",
+        "title": "One Keccak-256 circuit for variable offsets and lengths with shared address selection",
+        "authors": [
+          "JoshMelton"
+        ],
+        "priority_evidence": "Credited Keccak Proving PR #3544 is in the pinned proof chain.",
+        "relationship": "Provides the initial variable-offset routing and affine substitution machinery, inherited via #4819. We also need a displacement-dependent cyclic permutation for every private payload."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3284",
+        "title": "One EthLib Keccak-256 circuit for a private binary byte length across any number of rate blocks",
+        "authors": [
+          "JoshMelton"
+        ],
+        "priority_evidence": "Credited Keccak Proving PR #3284 is in the pinned proof chain.",
+        "relationship": "Supplies the variable-length Keccak circuit inherited through #3544. The private write layer precedes the digest steps."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/784",
+        "title": "EthLib Keccak-256 at every byte length: 38,400 B minus 1,408 ANDs with a short-input refinement",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "priority_evidence": "Credited Keccak Proving PR #784 is in the pinned proof chain.",
+        "relationship": "Provides the one-block 36,992-AND readout used by the inherited hash circuit. The new cost bound is for updating the preimage."
+      }
+    ],
+    "discovery_basis": "Compared the current ledger, credited Keccak proof records, open PR titles and bodies and 650 recent PR descriptions for snapshot, private write, unaligned store and word rotation results. Found #4819 as the closest result. The search cannot exclude concurrent or unrelated work. Conditional rotation and XOR cancellation are standard circuit ideas."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-word-snapshots.json",
+    "reproduce": "Run pnp check research/submissions/keccak-word-snapshots.json --lean against the pinned Policy v7 (cd01845e) and the five credited proofs rooted at #4819. Check WordFanout.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-4819-0e8543c5ba53-06889a4af7e7",
+      "use": "Use ChronoReads.selectWrites twice and stripReady for stores, then apply ChronoReads.result to the virtual input consisting of the original message and the selected snapshot. Its constant address reads the suffix and its private length uses the original prefix. Transfer these digest wires into the shared bank.",
+      "importance": "Supplies the verified private address decoder and the digest composition for an arbitrary sequence of readable snapshots. The new circuit routes the entire word with one cyclic network shared across the strip."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Codex",
+      "model": "GPT-6"
+    },
+    "contributions": "Codex developed the signed displacement reduction, cycle-by-cycle gate construction, array and snapshot proofs, and independent executable comparison. The virtual input and digest composition adapt ChronoReads.hashSnapshot and hashJobs from #4819. The pinned chain supplies the Keccak primitive, its prior gate savings, private lengths, routing and single-byte snapshot lemmas."
+  },
+  "limitations": "An upper bound in the free XOR and fanout model. The 2,254 figure covers one update, excluding initial strip selection and hash work. The comparison is to a specified circuit, with no optimality or record claim. Fixed 128-byte strip, fixed 32-byte payload, no memory growth, public read time and relative offset. The theorem concerns bounded byte arrays and Keccak-256. It makes no EVM execution, gas, latency or security claim."
+}
