@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak chi row SDP relaxation exact frontier: Boolean optimum two, SDP value (25+5√5)/16, unique pentagon Gram extremal",
+  "claim": "Anchored to the pinned EthLib chi row at (y,z): a is the chi input row and v the chi output row via ha/hv, and the theorem proves six parts. (1) Chi reconstruction: v i = a i != (!a (i+1) && a (i+2)) for every lane i, so the five AND terms (!a (i+1)) && a (i+2) are exactly the nonlinear channels of the pinned chi row. (2) Boolean optimum: every row b has at most two active AND terms, and two is attained. (3) SDP bound: for every symmetric unit-diagonal positive semidefinite Gram matrix h on the five lanes, the cyclic adjacent sum S(h)=h 0 1+h 1 2+h 2 3+h 3 4+h 4 0 is at least -(5*(1+√5))/4, certified by an explicit three-term SOS dual decomposition. (4) Attainment and uniqueness: the bound is attained by a unique extremal Gram, the circulant pentagon Gram with adjacent entries -(1+√5)/4 and distance-two entries (√5-1)/4; every extremal Gram equals it entrywise. (5) Objective identity: the active AND count of the pinned row a equals (5 - sum_i (1-2 a_i)(1-2 a_{i+1}))/4 in ±1 encoding. Combining (3)-(5), the SDP relaxation of the chi row active-AND maximization has exact value (25+5√5)/16 ≈ 2.261, strictly between the Boolean optimum 2 and the McCormick LP value 5/2, with a unique extremal Gram.",
+  "novelty": "New mechanism: semidefinite (Gram/SOS) relaxation of the Keccak chi row active-AND objective, not an LP or Sherali-Adams relaxation. The five AND terms form a pentagram C5; the SDP optimum and its unique extremal Gram are forced by that cycle structure through an explicit SOS dual certificate and a PSD Cauchy-Schwarz equality analysis. Deletion test: deleting the chi AND terms and the objective identity leaves only an abstract C5 Gram bound that no longer bounds any chi row quantity; deleting the SDP parts leaves only the Boolean optimum two. The exact SDP value (25+5√5)/16 with unique pentagon Gram extremal is the new frontier: it quantifies exactly how much of the McCormick integrality gap (5/2 vs 2) survives semidefinite strengthening, and the unique extremal classification shows the surviving gap is rigid, not a face of optimizers.",
+  "prior_art": [
+    {
+      "reference": "keccak PR #2065 closed unmerged: Exact McCormick integrality-gap frontier of one EthLib chi row (Boolean at most two active AND terms, five halves relaxed, unique half-point)",
+      "relationship": "Closest LP-relaxation neighbour, disclosed. It is the McCormick LP relaxation with value 5/2; it does not state any SDP/Gram bound, SOS certificate, SDP value (25+5√5)/16, or unique pentagon Gram extremal."
+    },
+    {
+      "reference": "keccak PR #3502 closed unmerged: Exact Sherali-Adams threshold for EthLib Keccak chi AND channels (level two gives 5/2, level three gives 2)",
+      "relationship": "Closest hierarchy neighbour, disclosed. Sherali-Adams is an LP hierarchy over Boolean monomials; the SDP Gram relaxation here is a different strengthening with intermediate exact value and a unique extremal Gram, not an SA level."
+    },
+    {
+      "reference": "bricks relaxation neighbours (2026-12-31 bricks): penultimate chi slice diagonal-basis / ten-query capacity relaxations; binary-field pentagonal frontier brick",
+      "relationship": "Disclosed from bricks search. Those relaxations concern a penultimate chi slice capacity and a binary-field pentagon, not the chi row active-AND SDP relaxation or pentagon Gram extremal here."
+    }
+  ],
+  "research_direction": "SDP relaxation of Keccak chi row active AND terms: exact value, SOS dual certificate, unique extremal Gram",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "ethereum"
+        ],
+        "reference": "https://github.com/ethereum/EthLib",
+        "relationship": "Pinned upstream stack: chi, bitIndex and State.bit at keccak pin 569772d in Proofs.Hash.Keccak.Linear; bit_chi anchors the chi row reconstruction.",
+        "priority_evidence": "Pinned EthLib stack predates this contribution; chi/bitIndex/State.bit present at pin 569772d.",
+        "title": "EthLib Cryptography Proofs Hash Keccak Linear (pinned stack)"
+      }
+    ],
+    "discovery_basis": "Built 2027-01-01 laneZF local reserve only, no PR/claim/Check/Process. Imports only EthLib.Cryptography.Proofs.Hash.Keccak.Linear (keccak credited bricks import count 91) and Mathlib.Tactic (count 197), no Shake (checklist #123). Assembled verifier form (import Init + Linear + Mathlib.Tactic + namespace B_hash + source) lean --trust=0 rc0, axioms propext/Classical.choice/Quot.sound, source 10891B zero import lines, statement let-bound P/S/O/T with no match/if-let/self-defs, 6 parts. Canonical verifier-form render of Contribution.result type 18181B <32768 (Lean MetaM replicating export.py semantics() s-expression render). Serialized distinct subterms union over all five Contribution declarations (key/cs/uniq/attain/result, type+value) 200290, far below Policy v7 interned-node bound 6000000 in export.py; total nodes without sharing 97669794, dominated by repeated Real/Fin instance subtrees that interning collapses. Triviality manual 0/6 and probe battery rfl/trivial/decide/omega/tauto/simp_all/simp requiring goal closure after intros 0/6; automation 0/6 <=1/5. Dedup 2027-01-01: credited ledger 423 lines sdp/semidefinite/relaxation/pentagon/gram only unrelated hits, mccormick/sherali 0; bricks generatedAt 2026-12-31T23:07:42.535Z total 7710 keccak 1133, sdp/semidefinite/goemans/max-cut/mccormick/sherali 0, pentagon 1 unrelated, relaxation 2 penultimate-slice neighbours disclosed; GitHub open+closed SDP/semidefinite/pentagon Gram/Goemans/max-cut/slug searches 0, McCormick #2065 and Sherali-Adams #3502 closed unmerged disclosed. pnp format+check (569772d) syntax-pass: estimatedStatementBytes 265 (let-heavy, not relied on alone), rawSpecBytes 53, sourceBytes 10891, bundleBytes 11305, estimatedEvidenceBytes 14070/65536, reachableDefinitions [], warnings []."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-row-sdp-relaxation-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-row-sdp-relaxation-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the SDP relaxation exact frontier for the pinned Keccak chi row active-AND objective: chi reconstruction via bit_chi, Boolean optimum two, SDP adjacent-Gram bound by explicit SOS dual certificate, attainment and unique pentagon Gram extremal via PSD Cauchy-Schwarz equality analysis, and the ±1 objective identity."
+  },
+  "limitations": "One chi row only: five AND terms on a single row at fixed (y,z); no 24-round Keccak-f[1600] SDP bound, no full-layer scaling, and no GKR/RMFE circuit-size consequence is claimed. The SDP value (25+5√5)/16 ≈ 2.261 remains strictly above the Boolean optimum 2, so the relaxation gap is quantified, not closed. McCormick #2065 and Sherali-Adams #3502 are closed unmerged neighbours; a jury could view SDP as another relaxation family member, distinguished here by the Gram/SOS certificate, exact intermediate value and unique extremal classification. Credited ledger and bricks may be stale; re-run all three dedup gates and cap/intake checks immediately before signing."
+}
