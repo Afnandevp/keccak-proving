@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "One affine cubic checks two adjacent EthLib theta corrections but cannot check three",
+  "claim": "Over a field of characteristic p=2130706433 and size p^5, two consecutive XOR corrections on supplied column parities admit one cubic zero test of one affine value. No degree-at-most-three univariate zero test on an arbitrary affine combination of four parities and three reports recognizes the stated native triple on every state. The 3840 paired tests are exact for 24 theta correction tables, including every lane. For injective nodes and exact packed interpolation of degree at most 3840, an honest reply of degree at most 11520 vanishes at all nodes and always passes on correct tables. For incorrect corrections any such fixed reply passes at most 11520 uniform challenge points, with probability below 2^-128.",
+  "novelty": "Orient two carries oppositely around their common parity. Their scalar code takes only 0, 2 and 8 on valid pairs. For three corrections the independent endpoint increments generate four-corner grids inside at most three roots. Collapse forces matching report coefficients up to sign and hence simultaneous cancellation on an invalid report.",
+  "limitations": "The three-edge obstruction is local to the specified consecutive triple. The reduction assumes fixed Boolean states and reports and exact packed evaluations. It does not verify the column computations, chain the rounds, authenticate the table, or claim a positive penalty or runtime gain.",
+  "research_direction": "Keccak-specific layer reductions and polynomial zerochecks",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5195",
+      "relationship": "A positive multivariate cubic checks five corrections from column parities. Here each cubic factors through one scalar and need not be positive."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5179",
+      "relationship": "Same author. Unique auxiliary values for quadratic equations on raw counts use a different input and metric."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5309",
+      "relationship": "The raw-bit positive degree bound includes the computation of column parity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5300",
+      "relationship": "Same author. Advice for recovering parities from edges concerns the opposite direction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4836",
+      "relationship": "A full-round square check uses helper bits and a folded scalar read."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5125",
+      "relationship": "Same author. Rejected affine rigidity claim on a single chi wire. The adjacent XOR construction and endpoint obstruction here address simultaneous capacity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5194",
+      "relationship": "Same author, rejected. The present result uses no square-fiber or product-row argument."
+    },
+    {
+      "reference": "https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.pdf",
+      "relationship": "Standard polynomial interpolation and random-point identity testing."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from complementary carry orientations and independent endpoint variation in the EthLib theta equation. No research bundles used."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-paired-corrections.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on PC.capacity."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
