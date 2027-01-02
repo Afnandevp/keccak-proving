@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Binary polynomial packing for Keccak chi: 5k <= 3d + 6 for three factors and 2k <= d + 3 for four",
+  "claim": "Take k independent Keccak states. Write b_j for their bits in column j at row zero and bit zero. A change is the XOR of the output bit with its input bit. Each factor uses the same binary linear encoder E into polynomials with coefficients zero at indices n >= d. The decoder D is linear and reads one unreduced product. Let R be the image of E and set S = R + XR, T = R + XS and U = R + XT, using set sums.\n\nIf D recovers the change at column zero after two successive chi steps from the encodings of 1+b_1, 1+b_3 and b_4 for every batch, then 2^(2k)|S| <= |T|^2 and 5k <= 3d + 6.\n\nIndependently, if D recovers the product of the changes at columns zero and two after one chi step from the encodings of 1+b_1, b_2, 1+b_3 and b_4 for every batch, then 2^(2k) <= |U| and 2k <= d + 3.",
+  "novelty": "The new estimates concern the sizes of the shifted images themselves. At 16 channels they force input widths of at least 25 and 29, respectively, versus the attained bilinear width 24. Comparing with the cited bilinear constructions, the cubic bound separates every k from 8 to 29 not divisible by three. The quartic bound separates every k from 8 to 64, including 125 versus 114 at 64.\n\nThe bit and lane correspondence realizes every tuple of factors. For r = 3 or 4 take W = S or T, respectively. Send two words a,b and polynomials u in S and v in W to (E(b)-X E(a), E(a)-X u, v-X^(r-1) E(b)). The three outputs lie in S, T and R + XW. To prove injectivity, pass to differences and write p = E(b) = Xq and q = E(a) = Xu. Expanding u in S expresses q^3 as a sum of encoded triple products each containing p. Decoding forces the support of a into that of b. For four factors, fixing the fourth input to all ones gives the triple decoder. Expanding X^(r-1)p in W expresses p^r as a sum of r-fold products each containing q. This gives reverse inclusion. Binary words with equal support coincide, so q = Xq forces q = 0.\n\nCounting and cancelling nonempty factors gives the two growth inequalities. The known four-shift obstruction 2^(4k) <= |S|^3 is a private intermediate estimate, not a novelty claim. Cubing the first growth inequality gives 2^(10k) <= |T|^6 with that estimate. The coefficient caps on T and U finish the bounds.",
+  "limitations": "These are necessary input widths, not exact optima. The tests need not hold for the same decoder. Neither bound covers arbitrary decoding, separate encoders or reduction modulo a polynomial. Two chi steps are not two full rounds. The cubic width consequence alone is subsumed by the cited bilinear bounds for 36 <= k <= 64 and k >= 57 (all k >= 36). The inequalities allow k = 0 and can be weak for small k. The hypotheses are attainable: encode bit i at exponent 5^i with d = 5^k and read the sum of the coefficients at 3*5^i and 4*5^i. With at most four factors the exponent digits have no carries. This example is not part of the formal conclusion.",
+  "research_direction": "Input width of binary polynomial reverse multiplication-friendly embeddings for independent Keccak chi channels",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/abf84ad6b3c85cbe52749e5743a36fe39c6f4378/research/submissions/binary-packing-width-window.json",
+      "relationship": "The four-polynomial obstruction gives 4k <= 3(d+1). The multiplier-chain treatment at https://github.com/MuncleUscles/keccak-proving/blob/27513197d7030f0c134bf3b085f0345311495127/research/submissions/nonlin-decoder-rmfe-frontier.json also rules out nonzero four-word chains. We use this prior obstruction in the form 2^(4k) <= |S|^3 and prove it locally from product recovery. The new count instead includes two entire shift images in the domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/f25f77581155caf1305d737e1a3a49b5427a2e9c/research/submissions/two-shift-width-bound.json",
+      "relationship": "Two shifts give 3k <= 2d + 3 even for arbitrary bilinear decoding. Cross-annihilation for separate encoders at https://github.com/MuncleUscles/keccak-proving/blob/c8c86172e63b714a7b4b1fd57fb000ecadb4176f/research/submissions/binary-rmfe-cross-annihilator-width.json bounds their total width. The joint Hankel rank criterion at https://github.com/MuncleUscles/keccak-proving/blob/ed0fcbdcb508b69a7e3ace182199a8e07b56d1c3/research/submissions/binary-rmfe-joint-hankel-rank.json concerns lossless compression of decoded bilinear tables. Here decoding the third and fourth powers forces equality of two supports."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/b0e49fcd1f23a6412482f463f8637e07f1afe06e/research/submissions/second-keccak-chi-trilinear-cubic-rmfe-frontier.json",
+      "relationship": "The cubic cancellation for chi twice is prior work. Its cross-share test differs from independent coordinate products. The quadrilinear result at https://github.com/MuncleUscles/keccak-proving/blob/880a574eb3483e2dd79c349786c2d543f62aefd9/research/submissions/keccak-quadrilinear-rmfe-width-frontier.json determines widths at three and four channels even for arbitrary decoders. Our argument uses additivity to obtain inequalities for every channel count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/e4cc8bdfabaa62c00aed5940bd5b0cae94aa14a9/research/submissions/keccak-rmfe-mitm-separation.json",
+      "relationship": "This gives the two versus three factor separation at five channels and a width-31 cubic construction at 16. The four-factor study at https://github.com/MuncleUscles/keccak-proving/blob/02695b07d4f2e1b3b68722d98fbea77fe726a232/research/submissions/keccak-fused-mitm-gkr.json separates three and four factors at five channels and attains quartic width 35 at 16. Our lower bounds at 16 leave gaps to those constructions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/dc575606565aec617fd2bb773e24173b688248a5/research/submissions/unrestricted-binary-packing-rate.json",
+      "relationship": "The bilinear bound is 5k <= 3d + 8. Compare the width family at https://github.com/MuncleUscles/keccak-proving/blob/ed8f2c4b7e5d13fc8f812879a921b5956a004f11/research/submissions/projective-packing-width-family.json and the bound 2k <= d + 14 for k <= 64 at https://github.com/MuncleUscles/keccak-proving/blob/57cd0d09ca42e20858ee7d2dd64959374f0994ba/research/submissions/exact-binary-packing-64.json for additive recovery. The reader bounds at https://github.com/MuncleUscles/keccak-proving/blob/206477da4a5412e3b6fa15f5f42d5ffc0c0cbf10/research/submissions/binary-rmfe-tight-reader-width-envelope.json also apply after fixing extra factors to ones. We compare against these results rather than claim an improvement for bilinear recovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/f87aae4813d12700addec38ab2c3e8a28d5c3edf/reports/pr-795-722dbeed0c69-6a17d4f554ed.json",
+      "relationship": "This zero-award report identifies dominated bilinear bounds. Two further zero-award reports cover a fixed row of cubic monomials at https://github.com/MuncleUscles/keccak-proving/blob/f87aae4813d12700addec38ab2c3e8a28d5c3edf/reports/pr-3615-dcfb55a8df10-26c8fea18d73.json and a readout variant at https://github.com/MuncleUscles/keccak-proving/blob/f87aae4813d12700addec38ab2c3e8a28d5c3edf/reports/pr-4177-325b8b5f0729-fe8ed06c83c5.json for cubic readout. The shift-image inequalities use independent channels and do not restrict the decoder to coefficient reads. They exclude widths attained in the bilinear model."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/f87aae4813d12700addec38ab2c3e8a28d5c3edf/reports/pr-4960-994c5dfbcf6d-19150993ad3c.json",
+      "relationship": "This zero-award report addresses a triple-product field dimension bound. The field chain report at https://github.com/MuncleUscles/keccak-proving/blob/f87aae4813d12700addec38ab2c3e8a28d5c3edf/reports/pr-455-83331fec6033-59e3d5170f1c.json also concerns extension fields. Here the resource is coefficient width before unreduced polynomial multiplication. The proof uses the values of the actual EthLib transitions, not a cap on the channel count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/f87aae4813d12700addec38ab2c3e8a28d5c3edf/reports/pr-4853-f0e2b3bf2188-2d606f0d436c.json",
+      "relationship": "These zero-award comparisons concern imposed shift equivariance, a common factor at https://github.com/MuncleUscles/keccak-proving/blob/f87aae4813d12700addec38ab2c3e8a28d5c3edf/reports/pr-2466-3b0c0f9e79d4-fbd5025ae9e4.json and a fixed modulus at https://github.com/MuncleUscles/keccak-proving/blob/f87aae4813d12700addec38ab2c3e8a28d5c3edf/reports/pr-3113-5a0ef442dc17-3102adf87a02.json for two factors. None is assumed here. Shifting the image is a counting technique, not a rule for the encoder. The in-place update model at https://github.com/MuncleUscles/keccak-proving/blob/f87aae4813d12700addec38ab2c3e8a28d5c3edf/reports/pr-5220-875525d66e1b-7e4349cff144.json counts updates rather than coefficients."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash/Keccak.lean#L353-L379",
+        "title": "EthLib Keccak state and chi step",
+        "authors": [
+          "Thomas Coratger"
+        ],
+        "relationship": "The recovery tests refer to the lane implementation of chi. Both use its value, not just the type of a state.",
+        "priority_evidence": "The pinned implementation defines chi at line 353 before this formalization."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Hash/Keccak/BitsPermutation.lean#L118-L196",
+        "title": "EthLib correspondence between Keccak lanes and bits",
+        "authors": [
+          "Giulio Rebuffo"
+        ],
+        "relationship": "We import the chi correspondence and bit-state packing inverse. The bit equations come from https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Models/KeccakBits.lean#L75-L76 at line 75. No upstream proof source is included.",
+        "priority_evidence": "The pinned library supplies chi_ofLanes at line 118 and ofLanes_toLanes at line 194."
+      }
+    ],
+    "discovery_basis": "We derived the joint count by adding one high shift to a variable window and comparing the supports obtained from the two ends. We wrote a new Lean proof, including the earlier four-word argument. The comparison covered merged Keccak proving records at a96736ab39a1d126c3e9cef41e7de3653b0ebe92 and the index of 4589 archived reports. The preliminary search of open work and external literature was incomplete. We make no claim of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/binary-rmfe-cubic-quartic-shift-growth.json",
+    "reproduce": "Run pnp check research/submissions/binary-rmfe-cubic-quartic-shift-growth.json --lean with the pinned Lean 4.36.0 image. The selected theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the two shift-image bounds and formalized the Keccak recovery tests, injection and coefficient counts with AI assistance."
+  }
+}
