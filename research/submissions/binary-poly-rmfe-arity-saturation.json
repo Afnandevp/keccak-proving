@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact binary polynomial widths for weighted Keccak chi at arity at least d - 1",
+  "claim": "Let r = n + 2 and d <= r + 1. At any common bit site of k + 1 independent EthLib states, take the complemented next bit and the second next bit from each state. Encode these two vectors and n independent binary weight vectors with one GF(2)-linear map into polynomials of degree below d. A choice of this encoder and a linear decoder recovers each native chi change times its channel weights from one unreduced product if and only if there exist k pairwise coprime nonconstant binary polynomials with total degree below d. The change is the XOR of the bits before and after chi. Pairs of weights can themselves be the two operands of further independent chi changes.",
+  "novelty": "The converse derives a degree budget from arbitrary encoder columns. Choose a column of maximal degree and project the polynomial relations to each other coordinate. A relation with coefficient one there would yield r short relations with prescribed monomials, by reduction modulo the chosen column. Their coefficient vectors encode a matrix killing the column of powers of X. Its determinant is zero, yet linear decoding of its expansion gives the identity determinant. Thus each projected ideal is proper. Reduced two-column relations force their generators to be pairwise coprime, and their product divides the chosen column. Conversely the full product of the factors and its one-factor omissions give an encoder. The top coefficient and one linear functional per quotient recover the channels.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/02695b07d4f2e1b3b68722d98fbea77fe726a232/research/submissions/keccak-fused-mitm-gkr.json#L5-L7",
+      "relationship": "The five-channel examples separate three and four factors. Earlier results separate two and three factors, give general floors, and settle small four-factor instances. Here a single criterion decides every channel count when the arity reaches d - 1, without enumerating subspaces.\nTwo versus three: https://github.com/MuncleUscles/keccak-proving/blob/e4cc8bdfabaa62c00aed5940bd5b0cae94aa14a9/research/submissions/keccak-rmfe-mitm-separation.json#L5-L7\nFour factors at three and four channels, allowing arbitrary decoding: https://github.com/MuncleUscles/keccak-proving/blob/880a574eb3483e2dd79c349786c2d543f62aefd9/research/submissions/keccak-quadrilinear-rmfe-width-frontier.json#L5-L7\nSixteen channels with two factors: https://github.com/MuncleUscles/keccak-proving/blob/2e47cb687900af10039866897d28f9305b7baffa/research/submissions/optimal-sixteen-channel-packing.json#L5-L7"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/1267264ca4db8e61e3a1f3e4771757ed38481321/research/submissions/ethlib-chi-block-rmfe-top-bit-crt-rigidity.json#L5-L7",
+      "relationship": "The critical-width converse assumes polynomial blocks, prescribed carriers and top-slot conditions. The broadcast equivalence instead uses asymmetric widths and equal-degree factors. Neither gives a degree budget for arbitrary shared linear encoders. The present necessity proof does not assume a residue layout or local readers.\nBroadcast criterion: https://github.com/MuncleUscles/keccak-proving/blob/0cf17b5c1503b7cbeea9413fa6e26b8ba6c70b8a/research/submissions/keccak-broadcast-rigidity.json#L5-L7\nIrreducible Chinese remainder lifting for two factors: https://github.com/MuncleUscles/keccak-proving/blob/924e5cec93d574aeb51d07038f3f43174fc16603/research/submissions/keccak-bch-vandermonde-rmfe-gf2-distance-floor.json#L5-L7"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/206477da4a5412e3b6fa15f5f42d5ffc0c0cbf10/research/submissions/binary-rmfe-tight-reader-width-envelope.json#L5-L7",
+      "relationship": "The bilinear width envelope connects the native chi update to independent operand pairs. Here the additional inputs are independent factors in the same product, not summands or new channels. The proof uses the full product law on the terms of an r by r determinant.\nExact two-factor widths at 61 and 64 channels: https://github.com/MuncleUscles/keccak-proving/blob/57cd0d09ca42e20858ee7d2dd64959374f0994ba/research/submissions/exact-binary-packing-64.json#L5-L7\nAccumulation of pair products: https://github.com/MuncleUscles/keccak-proving/blob/0ba82af1031fa63f7efa7525b7e60ccfdd6f3a70/research/submissions/accumulated-poly-rmfe-widths.json#L5-L7\nRecursive channel growth with two operands: https://github.com/MuncleUscles/keccak-proving/blob/f32f36452272b31d851fdecd9aaaf7b1134ebf13/research/submissions/poly-rmfe-tower.json#L5-L7"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/47f1e533afa8f046adcfd45721d9aca9b39f62f1/research/submissions/keccak-encoder-rigidity.json#L5-L7",
+      "relationship": "Near half rate in a binary extension field one can force linearity. Here linearity is assumed and the cost counts input coefficients over the two-element field. Neither closure of lane alphabets nor information revealed by a particular packed row decides this cost.\nExtension coefficients: https://github.com/MuncleUscles/keccak-proving/blob/5dbeab9aa4bb019af919d600a6badc6ed884fbb5/research/submissions/kp-extension-coeff-binary-poly-rmfe-frontier.json#L5-L7\nLane-value sectors: https://github.com/MuncleUscles/keccak-proving/blob/a496d0cd6e06d664a2d4fa9fe50864f6a7cd5e43/research/submissions/keccak-chi-lane-value-sector-and-or-ternary-xor-frontier.json#L5-L7\nA correlated width-five row: https://github.com/MuncleUscles/keccak-proving/blob/9f398c90c39d4d4d7e3de12d7840254855ecd776/research/submissions/keccak-packed-product-leaks-chi-row-constant-pair-exact.json#L5-L7"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/fd3e063079ced741027469e4113c24e25ffe057c/reports/pr-3457-99039019d0cb-829f19666804.json#L1",
+      "relationship": "Verified zero-point reports on square width and monomial triples extend special pair arguments. The two field bounds measure ambient dimension. Here the obstruction instead forces pairwise coprime divisors of a maximal-degree column and the matching construction gives attainable widths.\nMonomial triples: https://github.com/MuncleUscles/keccak-proving/blob/fd3e063079ced741027469e4113c24e25ffe057c/reports/pr-4531-e814938ab89e-8ef6725478a7.json#L1\nThree encoders into a field: https://github.com/MuncleUscles/keccak-proving/blob/fd3e063079ced741027469e4113c24e25ffe057c/reports/pr-4839-3fc7f1a8ccc6-16870fc0968f.json#L1\nTriple field products: https://github.com/MuncleUscles/keccak-proving/blob/fd3e063079ced741027469e4113c24e25ffe057c/reports/pr-4960-994c5dfbcf6d-19150993ad3c.json#L1"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/fd3e063079ced741027469e4113c24e25ffe057c/reports/pr-3676-6e8f787ec89c-dd8715664274.json#L1",
+      "relationship": "The archived four-input calculation truncates the product. The field floor and privacy variant also use different constraints. This theorem uses the actual EthLib lane transition in both directions and permits every coefficient of the unreduced product at readout.\nField width: https://github.com/MuncleUscles/keccak-proving/blob/7132b70f076a41112d76a7386205918b52987a7d/reports/pr-455-83331fec6033-59e3d5170f1c.json#L1\nCoordinate privacy: https://github.com/MuncleUscles/keccak-proving/blob/7132b70f076a41112d76a7386205918b52987a7d/reports/pr-4986-0b45b26477ae-909120ff169f.json#L1"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/fd3e063079ced741027469e4113c24e25ffe057c/reports/pr-795-722dbeed0c69-6a17d4f554ed.json#L1",
+      "relationship": "The archived numerical floors were dominated by stronger bounds. Restriction, substitution and relinearization preserve or transform existing packings. The equivalence here both rules out and builds packings, with no initial packing premise.\nWidth monotonicity: https://github.com/MuncleUscles/keccak-proving/blob/7132b70f076a41112d76a7386205918b52987a7d/reports/pr-1016-a4588d12049d-90fc8b6ea4c1.json#L1\nSubstitution: https://github.com/MuncleUscles/keccak-proving/blob/fd3e063079ced741027469e4113c24e25ffe057c/reports/pr-2675-0410d9911044-4825eefd826b.json#L1\nRelinearization: https://github.com/MuncleUscles/keccak-proving/blob/fd3e063079ced741027469e4113c24e25ffe057c/reports/pr-4905-bfb32383ca2d-ecb5ea2c213f.json#L1"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/7132b70f076a41112d76a7386205918b52987a7d/reports/pr-4997-b2fbd699faab-1e2a247845b0.json#L1",
+      "relationship": "The archived error and erasure results count evaluation nodes needed to reconstruct a polynomial. Here the decoder need only recover weighted chi changes, not interpolate its input, and no evaluation nodes are specified.\nBurst erasures: https://github.com/MuncleUscles/keccak-proving/blob/7132b70f076a41112d76a7386205918b52987a7d/reports/pr-4993-c4c071e4c266-7596052818de.json#L1"
+    }
+  ],
+  "research_direction": "Exact GF(2) polynomial input widths for shared linear reverse multiplication-friendly embeddings of weighted Keccak chi changes.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash/Keccak.lean#L51-L379",
+        "authors": [
+          "Thomas Coratger",
+          "Claude Opus 5.5"
+        ],
+        "title": "EthLib: Keccak on lanes",
+        "relationship": "The quantified states and the before and after bits come from the native lane implementation, not an abstract AND predicate.",
+        "priority_evidence": "The pinned file defines State at line 51 and chi at lines 353 to 379."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Models/KeccakBits.lean#L38-L76",
+        "authors": [
+          "Giulio rebuffo",
+          "Claude Opus 5.5"
+        ],
+        "title": "EthLib: Keccak on bits",
+        "relationship": "The cyclic coordinate and bit model identify the two independent operands. The later SHAKE256 extension changes the sponge application, not polynomial packing.\nhttps://github.com/ethereum/EthLib/blob/a867d7bb9a16f6dfc03673d5964492535c25d490/EthLib/Cryptography/Proofs/Models/KeccakBits.lean#L223-L238",
+        "priority_evidence": "The pinned model defines xy at line 38 and the chi bit equation at lines 75 to 76."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Hash/Keccak/BitsPermutation.lean#L30-L196",
+        "authors": [
+          "Giulio rebuffo",
+          "Thomas Coratger",
+          "Claude Opus 5.5"
+        ],
+        "title": "EthLib: Keccak-f[1600] on lanes and on bits",
+        "relationship": "The imported chi agreement proves the change formula. Packing bits into lanes and reading them back realizes every choice of the first two operands.",
+        "priority_evidence": "The pinned module provides ofLanes at line 30, chi_ofLanes at 118, toLanes at 181 and ofLanes_toLanes at 194."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/formal/lean_vm/LeanVM/Protocol/Keccak/Rmfe.lean#L118-L311",
+        "authors": [
+          "Tom Wambsgans",
+          "scaraven",
+          "Claude Opus 5.5"
+        ],
+        "title": "LeanVM: reverse multiplication-friendly embedding for the Keccak verifier",
+        "relationship": "The deployed tables encode sixteen channels in 24 coefficients for two operands. Their tests and the later native table equivalence do not assert optimal widths for more factors. No LeanVM code is copied or imported.\nTable tests: https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/formal/lean_vm/tests/LeanVMTests/Protocol/Verifier/Helpers.lean#L946-L959\nLater table equivalence: https://github.com/leanEthereum/leanVM/blob/652b0d5b70044988073c5ebb1ae542adae741809/formal/Proofs/lean_vm_asm/NativeVm/Equiv/KeccakRmfe.lean#L22-L53 (authored by Cody Gunton, not scaraven)",
+        "priority_evidence": "The pinned proof checks the literal table at line 118 and proves bilinear recovery at lines 289 to 311."
+      }
+    ],
+    "discovery_basis": "The question was when additional weights make a coprime construction necessary. The arity supplies enough determinant rows to turn a short relation into a contradiction. The open comparisons in the search concerned separate encodings at full width, a known chi lane, a bilinear staircase for 5 to 27 channels, distances on Sidon supports and a wide-reduction schedule for GKR. Here no lane is given to the decoder. The earlier sextet construction is bilinear. Adjacent literature includes degree-D reverse embeddings by Escudero, Hong, Liu, Xing and Yuan (ePrint 2023/173) and polynomial packing limits by Cheon and Lee (ePrint 2021/1033). The search covered the reviewed submission and report snapshots and selected public literature, not all unpublished work or later revisions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/binary-poly-rmfe-arity-saturation.json",
+    "reproduce": "Run open-agent check research/submissions/binary-poly-rmfe-arity-saturation.json --lean with the pinned Lean 4.36.0 environment. The theorem is BinaryPacking.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the determinant obstruction, proved the matching construction and formalized the native chi equivalence in Lean with AI assistance."
+  },
+  "limitations": "The arity condition suffices for the criterion. It need not be the earliest such arity. The theorem does not improve the bilinear table, bound runtime or handle arbitrary nonlinear decoders. At k = 0 the factor family is empty and one channel needs positive width. At d = 0 neither side holds. The proof does not enumerate irreducibles or certify numerical tables."
+}
