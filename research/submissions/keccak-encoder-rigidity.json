@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Near half rate, arbitrary binary field encoders for EthLib χ are additive scalar copies",
+  "claim": "For k≥2 and 6(d+1)<13k, suppose two arbitrary maps into a field of size 2^d pack all k independent bit products with additive decoding. Both maps are additive and one is a nonzero scalar times the other. Absorbing that scalar into decoding gives shared encoding at unchanged width, including the χ updates across k independent EthLib states at any common bit.",
+  "novelty": "Three linked product equalities force matching inputs. Two different anchor ratios would inject thirteen k-bit words into six field values and six bits. Varying invisible parts of anchors then forces additivity even for the original maps.",
+  "limitations": "Conditional rigidity. No existence, sharp threshold, polynomial width or gate count claim.",
+  "research_direction": "Binary field χ packing",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3639",
+      "relationship": "Asymmetric floor 2k via saturated kernel and coordinate agreement. Shares elementary commutativity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/204",
+      "relationship": "Excludes width 2k for shared encoders at k≥6. Assumes sharing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1211",
+      "relationship": "Counts independent products to force field width at least 2k−1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5048",
+      "relationship": "Rejected cross-bank model. Here the same product serves all independent χ channels."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2205.15168",
+      "relationship": "Generic tensor subrank background."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from comparing distinct multipliers via partial input correspondences. Independent review suggested testing arbitrary maps by perturbation."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-encoder-rigidity.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on ER.rigidity."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin scoped the work. Codex derived and proved it.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
