@@ -1,0 +1,112 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Preserve the Keccak GKR position transcript with 33 products per five-lane group, down from 35",
+  "claim": "CycleReuse.result constructs a straight-line program over any characteristic-two commutative ring for the six low-coordinate rounds of the Keccak GKR position sumcheck. Its inputs are the five weight lines and five state lines of a row, followed by kappa. Each group uses 33 field multiplications. After summing the packets for one round, #3551's two-product finalizer emits the same three coefficients as before. The six rounds allow arbitrary kappa, history-dependent weights and transcript continuations. Starting with zero state beyond lane 24, the six-round execution returns exactly the dense transcript state and all three folded neighbor tables. For kappa one, the first coefficient also gives the weighted EthLib chi value on any row and slice, for arbitrary slopes. Over a characteristic-two field, the same three scalars from a group of five adjacent pairs and its endpoint sum recover the honest cubic of #175 at every challenge. The value equals the sum over all five folded pairs. Across the 315 active groups and six finalizers this costs 10,407 products versus 11,037. Including the same 279 products for the five padded lane rounds gives 10,686 versus 11,316, a saving of 630 products per position sweep.",
+  "novelty": "The grouped program in #3551 keeps kappa out of the row computation and multiplies four weight differences by four state differences at each of two degrees. Shifting just the state-1 intercept in the weight-4 product absorbs one part of the correction into the cubic. Two other products, weight 2 times state 3 and weight 3 times state 4, already occur in the cubic. Feed their low and high coefficients into the correction as well. The remaining five-cycle correction decomposes into three products at each degree. The shift is local to one occurrence of state 1. This preserves the shared factors in the other terms. The packet before finalization may change. Equality after the additive finalizer is enough to recover the exact three sent coefficients of every round.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3551",
+      "relationship": "Direct baseline and dependency. Its 35 multiplications comprise a 27-product cubic and eight products for two corrections of rank four. Its body has no kappa input. We feed kappa into one intercept, reuse two inner products and compute the remaining correction with three pairs per degree."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/659",
+      "relationship": "Provided the nine-product trimmed single-position program, its straight-line register machine and the observation that the transcript omits coefficient one. Both sweep counts use its unchanged five-round lane tail."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/554",
+      "relationship": "Proves neighbor views commute with the first six bindings and supplies the dense and shared state recurrences. Our change is in the messages computed on those views."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/175",
+      "relationship": "Direct dependency for the claim update. Gives the endpoint sum and folded evaluation of the honest cubic. We reconstruct that cubic at any challenge from a five-pair optimized packet and the current sum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3347",
+      "relationship": "Uses #175 to connect eleven two-scalar messages and one terminal scalar to an input claim. Related #3299 uses factored replies. Here the optimized program retains all three sent scalars and the same challenge continuation."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/pull/730",
+      "relationship": "Rearranges the tables in local_round and factors kappa into constants in the separate pack computation. We use one shifted intercept and three correction pairs in the low six position rounds."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/pull/742",
+      "relationship": "Pairs terms in the carry-less Skip kernel. The related #772 and #827 target other instruction sets. Here the inputs are folded field lines in the position sumcheck."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/crates/prover/keccak_gkr/src/prover.rs#L711-L733",
+      "relationship": "Native local_round coefficients and the six low-coordinate passes. The theorem uses the credited register and view models. The supplemental comparison also exercises the local Lean prover specification at this revision."
+    }
+  ],
+  "research_direction": "I-D. Reduce the field products in the Keccak GKR position sumcheck while preserving the existing adaptive messages.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3551",
+        "title": "A 35-product row program preserves all six adaptive Keccak GKR slice rounds",
+        "authors": [
+          "kimpers"
+        ],
+        "relationship": "Direct baseline and dependency. Its 35 multiplications comprise a 27-product cubic and eight products for two corrections of rank four. Its body has no kappa input. We feed kappa into one intercept, reuse two inner products and compute the remaining correction with three pairs per degree.",
+        "priority_evidence": "Credited Keccak record pr-3551-220a6d8a0ae4-b7f08f014c56."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/659",
+        "title": "The stable Keccak GKR position round computes a coefficient its transcript never sends: 9 field multiplications per pair instead of 12",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "Provided the nine-product trimmed single-position program, its straight-line register machine and the observation that the transcript omits coefficient one. Both sweep counts use its unchanged five-round lane tail.",
+        "priority_evidence": "Credited Keccak record pr-659-e1fe1e6370e5-90d848d72462."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/554",
+        "title": "Share the neighbor tables in the Keccak GKR position sumcheck",
+        "authors": [
+          "JspIIV"
+        ],
+        "relationship": "Proves neighbor views commute with the first six bindings and supplies the dense and shared state recurrences. Our change is in the messages computed on those views.",
+        "priority_evidence": "Credited Keccak record pr-554-9aedf8dcd234-669a8ca49389."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/175",
+        "title": "leanVM's Keccak GKR prover, step 4: prove_positions and position_round send the honest cubic of the bit-position sumcheck",
+        "authors": [
+          "JspIIV"
+        ],
+        "relationship": "Direct dependency for the claim update. Gives the endpoint sum and folded evaluation of the honest cubic. We reconstruct that cubic at any challenge from a five-pair optimized packet and the current sum.",
+        "priority_evidence": "Credited Keccak record pr-175-c3d92bc5e6b8-4fd793be23f1."
+      }
+    ],
+    "discovery_basis": "Checked the local Keccak ledger index, credited bricks, open PR titles and the full #175, #554, #659 and #3551 Lean artifacts. Compared the pinned local_round, add_round_poly and pack computation with upstream leanVM PRs #730, #742, #772 and #827. Read the position-relay claim and inspected its use of #175 in #3347. Reviewed the nearby bit-window and snapshot circuit submissions #5375 and #4819. This search is bounded and may miss concurrent work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-slice-cycle-reuse.json",
+    "reproduce": "Run pnp check research/submissions/keccak-slice-cycle-reuse.json --lean with the pinned keccak-proving Policy v7 environment on Lean 4.36.0. Check CycleReuse.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-175-c3d92bc5e6b8-4fd793be23f1",
+      "use": "Use Kq.position_rounds for both the endpoint identity and the challenge evaluation of the full position polynomial. Prove that the new register program emits its degree zero, two and three coefficients and that the incoming sum reconstructs the missing degree.",
+      "importance": "Connects the optimized packet to the verifier claim update on one five-lane row. Equality to the original three scalars alone would leave this update implicit."
+    },
+    {
+      "id": "pr-3551-220a6d8a0ae4-b7f08f014c56",
+      "use": "Use PositionCover.result to recover the cost of the unchanged five lane rounds from its verified total. Apply PositionCover.execution for the dense six-round transcript, evaluate for the comparison packet and first for the EthLib chi readout.",
+      "importance": "This is the previous 35-product construction, the exact comparison schedule and the link from grouped row programs to the original dense prover. The new program changes the row inputs and arithmetic while preserving the same messages."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Used Codex to design the shifted-intercept and residual correction schedule, generate and count its register program, prove the packet identity, transport it to all six adaptive rounds and test the sent coefficients and folds against the local Lean prover. Adapted the cubic grouping and theorem interface of #3551 with its #554 and #659 dependencies. Proved reconstruction of the cubic and the updated claim against #175."
+  },
+  "limitations": "Counts register multiplications for coefficient formation. Addition, memory, table folds, sampling and later proving stages are unpriced. No claim about wall-clock performance, optimality or a different verifier is made. The eleven-round counts append the same padded lane schedule used in #3551. The Rust tail uses 27 pairs instead of 31. Holding that tail fixed changes both counts equally. The adaptive equality covers the six changed slice rounds and the inputs to the remaining rounds. The claim reconstruction is for one group of five adjacent pairs with cyclic neighbor views. It requires the correct incoming sum. The theorem uses the credited Lean transcriptions and gives no independent soundness or protocol claim."
+}
