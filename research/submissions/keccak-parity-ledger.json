@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exactly 1080B + 128 fixed XOR response bits for randomized EthLib Keccak-256 padding checks",
+  "claim": "For 1 to 2^100 jobs, each with 135 arbitrary raw bytes, a proposed 136-byte block and supplied length 0 to 135, check prefix copy followed by EthLib paddingByte. A finite public coin selects a joint additive measurement independently of lengths and inputs. Given lengths and coin the decoder is arbitrary. Perfect completeness and false acceptance at most 2^-128 per fixed false batch are achievable within n response bits iff n >= 1080B + 128. Separately, compare 129-bit random parity tags of the expected and proposed blocks by a one-round affine line check with exact terminal evaluation. Over any field of order 2^129 with an injective tag encoding, honest equality has a constant reply for each seed. For unequal tables any seed-dependent reply before the fresh field point passes with probability at most 2^-128.",
+  "novelty": "An invisible raw change forces a false positive at zero raw on a short list of single-byte trials. For almost every coin each response fiber then injects into accepted padded differences at empty lengths. Charging those differences to the same error budget forces 128 extra bits across the batch.",
+  "limitations": "Count response bits only. Uniform finite seeds, binary input coordinates, exact linear reads. The line check uses one extra tag bit. No commitment, full permutation or runtime claim.",
+  "research_direction": "Keccak GKR padding input verification",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5197",
+      "relationship": "Deterministic additive sums of integer bytes with a supplied length. The measurements here are randomized on binary inputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5360",
+      "relationship": "Adaptive queries for a padded column without a supplied length. Here both raw and proposed tables are measured in one batch with fixed queries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5302",
+      "relationship": "Positive quadratic certificates count advice bits, not response bits."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived a two-stage counting converse from the free raw suffix and empty-length acceptance. Standard Carter-Wegman universal hashing and affine interpolation give the construction and line check."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-parity-ledger.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on KPL.optimum."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
