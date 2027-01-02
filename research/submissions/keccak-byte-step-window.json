@@ -1,0 +1,107 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Roll Keccak-256 across consecutive byte windows with 417 new first-round products per aligned-width step",
+  "claim": "For every n, start, width w and q, one chronological binary AND circuit with free affine wires on n private bytes returns all q+1 native EthLib keccak256 digests of extract(start+j, start+j+w), 0 ≤ j ≤ q. Windows clip at the end of the buffer. Write d_j for their actual lengths in bytes and r for w mod 8 if w < 136, otherwise zero. The rolling bound is 1,600 + q T[r] + sum_j (35,392 + 38,400 floor(d_j/136)), where T = [417,733,760,774,796,774,760,733]. The same existence statement simultaneously bounds the cost by the sum of #2571's individual prices including its short-message refinement. For full 64-byte windows the rolling count is 36,992 + 35,809q. Each step saves 1,183 binary products against another copy of the 36,992-AND circuit. Start has no alignment restriction.",
+  "novelty": "When the origin moves by one byte, the new first block generally has neither an identical prefix nor a public XOR difference from its predecessor. Yet many individual chi products move by eight bits in a lane. Trace each of the two operands back through pi and rho. Both the unrotated bit and its theta predecessor must avoid a lane wrap and the residue at which a payload byte could cross the width cutoff. At every passing position the two old operands differ from the new ones only by public constants, including when the buffer ends. Correct the retained product with affine wires. Lean counts the complement of this sufficient test for all eight residues, proves it uniformly over lengths and lifts it through an unbounded sequence of overlapping windows. A chronological invariant retains all previous outputs and the most recent product table. The remaining rounds, extra absorption blocks and native 32-byte outputs are included.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4519",
+      "relationship": "Grows prefixes from a common origin. Here every step moves the origin. A retained product is transported to a different bit position, independently of the public padding changes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5373",
+      "relationship": "My earlier sender and CREATE construction shifts products between two specific preimage layouts. This work handles arbitrary byte caps, all eight cutoff residues and any number of successive transfers, including clipped suffixes and multiple blocks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2571",
+      "relationship": "Groups affine siblings and common prefixes. Used for its independent price bound, bank retention and affine corrections. An adjacent slice generally differs by private data at the same indices."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/784",
+      "relationship": "The core gate model, sponge, short-message bound and final output slice come via #2571."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/284",
+      "relationship": "Supplies the penultimate 24-product slice used in #784."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4181",
+      "relationship": "Shares selector cost for sparse window address bits. These origins are public. The saving is inside the permutation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3544",
+      "relationship": "Builds variable-offset and variable-length circuits by sharing address selection. The rolling bank reuses first-round products across distinct starts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/4819",
+      "relationship": "Overlapping reads in a private write history share input work. The same immutable buffer here requires no write or selection circuitry."
+    }
+  ],
+  "research_direction": "I. Reduce the multiplicative cost of full Ethereum Keccak-256 on overlapping slices of a private byte array.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/2571",
+        "title": "One EthLib Keccak-256 circuit for variable-length batches with shared prefixes and masked sibling blocks",
+        "authors": [
+          "JoshMelton"
+        ],
+        "relationship": "Direct Lean dependency for the independent cap and reusable bank and sponge results.",
+        "priority_evidence": "Credited Keccak contribution pr-2571-01d24d158803-19f0b7281aa6."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/784",
+        "title": "EthLib Keccak-256 at every byte length: 38,400 B minus 1,408 ANDs with a short-input refinement",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "Transitive dependency via #2571 for the binary gate semantics, round schedules and sponge.",
+        "priority_evidence": "Credited Keccak contribution pr-784-cc82163f63ca-8139f0869faf."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/284",
+        "title": "The round before the last needs 24 AND gates per slice, not 25: the last two rounds read through 256 bits cost 1,792 gates, 64 fewer",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "The final two-round readout uses the penultimate slice through #784.",
+        "priority_evidence": "Credited Keccak contribution pr-284-751b173f1fc2-d52d55797f98."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5373",
+        "title": "Share first-round Keccak products between a sender trie key and private CREATE nonces",
+        "authors": [
+          "JoshMelton"
+        ],
+        "relationship": "Earlier application of shifted product reuse to two fixed address layouts. No dependency on that proof.",
+        "priority_evidence": "Credited Keccak contribution pr-5373-b8b3e4a93575-24e792d39af8."
+      }
+    ],
+    "discovery_basis": "Reviewed the current scope, evidence and brick indexes, prior proofs used here and recent research PRs. Searched for overlapping and sliding windows, prefixes, offset families, adjacent input batches and reuse of shifted products. Checked my earlier prefix, snapshot, trie, and CREATE work. The search cannot exclude concurrent submissions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-byte-step-window.json",
+    "reproduce": "Run pnp check research/submissions/keccak-byte-step-window.json --lean with the pinned keccak-proving Policy v7 environment on Lean 4.36.0. Check Rolling.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2571-01d24d158803-19f0b7281aa6",
+      "use": "Apply SharedSponge.result directly to the extracted windows to supply the independent cap. Reuse the block-entry, retention, affine correction and sponge continuation machinery, including the #784 gate semantics.",
+      "importance": "The independent alternative can win on short or empty slices. Retention and correction let the rolling schedule preserve prior outputs while transporting selected products. The residue test, clipping argument and sequence induction are new here."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Used Codex to design and prove the width-residue test, transport of operands and products through clipping and padding, all eight kernel counts, chronological induction and comparison with independent pricing. The proof builds on my earlier #2571 and the alignment idea in #5373. I reused the existing bank and sponge results credited below."
+  },
+  "limitations": "All offsets, lengths and the number of requests are public. This upper bound compares explicit schedules for a batch, with no single-hash record or optimality claim. The width condition concerns the requested cap, even when the actual windows shrink. Only the first round of the first absorbed block is shared across windows. All remaining round evaluations use the existing sponge construction. XORs, wire fanout, storage, depth and wall-clock prover performance are unpriced."
+}
