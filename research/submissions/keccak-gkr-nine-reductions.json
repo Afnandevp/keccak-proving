@@ -1,0 +1,112 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Nine wide reductions per five-lane Keccak GKR group with unchanged adaptive messages",
+  "claim": "Nine.result constructs two fixed register programs for forming Keccak GKR position messages over any characteristic-two field. A product takes two field elements into a wide additive group. Reduction is an additive map sending each such result to its field product. Only reduced values can be multiplied. One five-lane group uses 33 wide products and nine reductions. The round finalizer uses two wide products and five reductions. Across 315 groups and six finalizers the verified counts are 10,407 wide products and 2,865 reductions. Charging each of the 279 field products in the unchanged padded lane tail one reduction gives 3,144 reductions. For arbitrary kappa, history-dependent weights and challenge continuations, with zero state outside the 25 live lanes, the six-round state and all three folded views equal the dense execution. On a five-pair row the emitted scalars and incoming sum give the evaluation of the original cubic and the sum of the folded summands at every challenge. At κ = 1 the first emitted coefficient equals the weighted EthLib χ output at every row and slice, for arbitrary line slopes.",
+  "novelty": "The 33-product schedule of #5379 operates on field registers. This extension separates multiplication and reduction in the instruction set. Deferring just the products with no downstream multiplication still reduces 15 inner products per group. Instead compute each of three triples of evaluations by adding all its summands while wide. Reduce once per entry, feeding the nine field values into the outer products. Keep the shared products for both correction sums wide, including those also used in a triple. Accumulate all five coordinates wide across a round. Reduce the two corrections for scaling by kappa, add those two wide products to the output sums and reduce only the three outputs. The simpler deferred schedule costs 15 times 315 plus seven times six, or 4,767 reductions. This construction saves 1,902 reductions against that implementation with the same wide product count.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5379",
+      "relationship": "Our previous 33-product construction supplies the row algebra and the shifted intercept. We retain its wide product count and change where reduction takes place. Its Lean code is not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3551",
+      "relationship": "Direct dependency for the row polynomial, dense and shared executions, and padded lane tail cost. Here both packet accumulation and the operations inside a group use a second register bank."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/659",
+      "relationship": "Introduced the trimmed nine-product lane calculation and the three transmitted degrees. The optional padded total uses this unchanged tail."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/554",
+      "relationship": "Supplies the shared and dense recurrences and the neighbor view semantics. The shared execution here runs a new coefficient program."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/175",
+      "relationship": "Direct dependency for the honest cubic. Its endpoint and evaluation identities connect three field outputs of the wide program to the folded claim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3347",
+      "relationship": "Uses #175 in an eleven-round relay with two scalars per round and a terminal scalar. Here the existing three outputs and the original challenge schedule are preserved."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/formal/Spec/Field.lean",
+      "relationship": "Defines the basis for the supplemental F192 check. The formal program requires only an additive reduction and a compatible product."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/10faa2fcad8ff4b03b049d722e8d1549497084e7/crates/prover/keccak_gkr/src/prover.rs#L711-L733",
+      "relationship": "Native position calculation for the application. We prove equivalence to the credited Lean transcription."
+    }
+  ],
+  "research_direction": "I-D. Reduce the number of polynomial reductions required for the Keccak GKR position sumcheck with the same challenge and message semantics.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5379",
+        "title": "Preserve the Keccak GKR position transcript with 33 products per five-lane group, down from 35",
+        "authors": [
+          "JoshMelton"
+        ],
+        "relationship": "Our previous 33-product construction supplies the row algebra and the shifted intercept. We retain its wide product count and change where reduction takes place. Its Lean code is not imported.",
+        "priority_evidence": "Credited Keccak record pr-5379-5488f1003065-f622afc8ceea."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/3551",
+        "title": "A 35-product row program preserves all six adaptive Keccak GKR slice rounds",
+        "authors": [
+          "kimpers"
+        ],
+        "relationship": "Direct dependency for the row polynomial, dense and shared executions, and padded lane tail cost. Here both packet accumulation and the operations inside a group use a second register bank.",
+        "priority_evidence": "Credited Keccak record pr-3551-220a6d8a0ae4-b7f08f014c56."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/659",
+        "title": "The stable Keccak GKR position round computes a coefficient its transcript never sends: 9 field multiplications per pair instead of 12",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "Introduced the trimmed nine-product lane calculation and the three transmitted degrees. The optional padded total uses this unchanged tail.",
+        "priority_evidence": "Credited Keccak record pr-659-e1fe1e6370e5-90d848d72462."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/175",
+        "title": "leanVM's Keccak GKR prover, step 4: prove_positions and position_round send the honest cubic of the bit-position sumcheck",
+        "authors": [
+          "JspIIV"
+        ],
+        "relationship": "Direct dependency for the honest cubic. Its endpoint and evaluation identities connect three field outputs of the wide program to the folded claim.",
+        "priority_evidence": "Credited Keccak record pr-175-c3d92bc5e6b8-4fd793be23f1."
+      }
+    ],
+    "discovery_basis": "Checked the local Keccak ledger index, credited records and open PR titles for position sumchecks, wide arithmetic and deferred reduction. Reviewed #5379, the formal #175 and #3551 interfaces and their #554 and #659 dependencies. Compared the local native field realization, the position fixtures and prior local implementation of deferred output reductions. Nearby #5376 and #5378 concern input weights or repeated quads. The search may miss concurrent results."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-gkr-nine-reductions.json",
+    "reproduce": "Run pnp check research/submissions/keccak-gkr-nine-reductions.json --lean with the pinned keccak-proving Policy v7 environment on Lean 4.36.0. Check Nine.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-175-c3d92bc5e6b8-4fd793be23f1",
+      "use": "Use Kq.position_rounds for both the endpoint identity and the challenge evaluation of the full position polynomial. Prove that the new register program emits its degree zero, two and three coefficients and that the incoming sum reconstructs the missing degree.",
+      "importance": "Connects the optimized packet to the verifier claim update on one five-lane row. Equality to the original three scalars alone would leave this update implicit."
+    },
+    {
+      "id": "pr-3551-220a6d8a0ae4-b7f08f014c56",
+      "use": "Use PositionCover.result to derive the unchanged padded tail cost. PositionCover.evaluate and PositionCover.row identify the reference message. PositionCover.execution lifts the new step to the original six-round execution.",
+      "importance": "Provides the dense reference, the comparison packet and its additive finalization. These relate an aggregated wide packet to the adaptive transcript and give the cost of the common tail."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Used Codex to design the two-bank instruction schedule, author the Lean proof, check the claimed arithmetic and compare native implementations. The row algebra is from our #5379. The dense transcript, row and cubic specifications come from the attributed dependencies."
+  },
+  "limitations": "The theorem counts instructions in two programs for forming coefficients. The comparison with the simpler deferred schedule is separate accounting, not a lower bound. The cost model excludes line construction, addition, folding, transcript operations, memory and register pressure. The abstract wide group permits an extension product that already folds a cubic coordinate and defers only base polynomial reduction. The theorem assumes the arithmetic interface, without verifying a CPU backend or proving a wall-time bound. The 3,144 figure appends #3551's padded tail cost. The native tail uses 27 pairs instead of 31. Adaptive equivalence covers the six changed rounds. The single-group claim update assumes the true incoming sum. No change to the verifier or separate security claim is proposed."
+}
