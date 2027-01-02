@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Six accumulated Keccak chi products require at least 3k - 3 binary coefficients even with nonlinear maps",
+  "claim": "Take six batches of k independent EthLib Keccak states. In each batch form two k-bit vectors from the complemented bits at (1,0,0) and the bits at (2,0,0). Encode them separately by arbitrary functions E and F into binary polynomials with degrees below a and b, respectively. Suppose a function D of the sum of the six unreduced products returns, in every channel, the parity of the six changes made by chi at (0,0,0). This must hold for every choice of states. Then 3k <= a + b + 3. At 32 and 64 channels the total input width is at least 93 and 189 coefficients, respectively. None of E, F or D needs to preserve addition.",
+  "novelty": "The new step is a linked-fiber split and a double count of the same label in two image families. For (g,h) equal to (X,1) or (1,X), link three differences of E outputs by gA = hB = (g+h)C. Look at coordinates where the first input changes. Put a coordinate in Z if the other two input bits can both stay fixed, and in J otherwise. Write r = |Z| + |J|.\n\nOn the F side take four words p,q,u,w with w zero off Z. Form L = hF(q) - gF(p), M = hF(q) - (g+h)F(u) and N = h(g+h)F(w) - gM. Equal L values force agreement of q on J. Equal N values first recover w on Z, then M, which also determines q on J. Hence both L and N separately reveal the same label. Together they recover all four words given the bits of q on the reverse linked fibers, of total size r'.\n\nFor each label let i and j count the possible L and N values. Minimize 2i + j across labels. Disjointness bounds its average using b+1 and b+2 coefficient slots. The inequality 8ij <= (2i+j)^2 and joint recovery give 3k + r <= 2b + 3 + r'. Interchanging the encoders and the two factors cancels both fiber counts.",
+  "limitations": "The premise requires every batch of exactly six independent input pairs. The theorem does not bound arbitrary decoding of a single product, prove that six is minimal, or construct encoders meeting the bound. It concerns input coefficient widths, not implementation costs. Compared with the earlier 8k <= 3(a + b) + 6 bound, 3k <= a + b + 3 is strictly stronger for all k >= 6, ties at k = 3, 4, 5, and is weaker at k = 2 (3 vs 4).",
+  "research_direction": "Binary polynomial reverse multiplication friendly embeddings for accumulated Keccak chi products",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/a621c2d62f95a8639a2cc98145303a75726fe7d6/research/submissions/keccak-six-product-width.json",
+      "relationship": "Al Amin obtained 8k <= 3(a+b)+6 for this six-product interface. I use the same rectangle idea: compare diagonal and crossed products to transfer three difference products. The new counting argument raises the integer lower bounds from 84 to 93 at k=32 and from 169 to 189 at k=64."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/c8c86172e63b714a7b4b1fd57fb000ecadb4176f/research/submissions/binary-rmfe-cross-annihilator-width.json",
+      "relationship": "The cross-annihilation argument of playfaculty gives the same numerical bound for additive recovery of one product. It inspired the two directions of the count. Here I assume no additivity even on the image, and I do not infer linearity at equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/b185e84ef31911dd5fa2f9d449a31a8643fe3815/research/submissions/ethlib-chi-asymmetric-two-shift-rmfe-arbitrary-decoder-width.json",
+      "relationship": "The two-shift proof by playfaculty distinguishes the (1,0,0) pattern on linear encoder images and allows arbitrary single-product decoding. I distinguish coordinates admitting that pattern in linked difference fibers, without linear images."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/0ba82af1031fa63f7efa7525b7e60ccfdd6f3a70/research/submissions/accumulated-poly-rmfe-widths.json",
+      "relationship": "Asuka (misaka-eth) compares feasible widths for accumulated and linear decoding with one shared linear encoder over a specified channel range. The present inequality permits different nonlinear encoders and applies to all k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/774a8cef9af39407bd1fd1e4246dbd86a9a1d770/research/submissions/asymmetric-accumulation-cutoff.json",
+      "relationship": "Al Amin gives separate encoders with recovery for 2n < k but no additive decoder for single products. Taking n=6 and k>12 shows why the additive width theorem alone cannot justify the inference here."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Hash/Keccak/BitsPermutation.lean#L30-L196",
+      "relationship": "The lane bridge chi_ofLanes and the identity ofLanes_toLanes let the proof realize each pair of input vectors on actual states. Giulio Rebuffo and Claude Opus 5.5 are credited on the introducing commit."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash/Keccak.lean#L51-L379",
+      "relationship": "Keccak.State and Keccak.chi are the lane state and the operation used in the theorem premise. The statement reads the bit before and after that operation."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Models/KeccakBits.lean#L34-L76",
+      "relationship": "The bit model identifies the change at the origin with the product of the complemented bit in column one and the bit in column two."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/blob/a621c2d62f95a8639a2cc98145303a75726fe7d6/research/submissions/keccak-six-product-width.json",
+        "authors": [
+          "Al Amin (alaminvyn)"
+        ],
+        "title": "Six accumulated Keccak chi products force a width bound without linearity",
+        "relationship": "The six-product rectangle comparison is shared. Here shorter relations use zero differences of repeated inputs, not zero codewords.",
+        "priority_evidence": "The linked merge records the earlier six-product inequality and the rectangle method."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/blob/c8c86172e63b714a7b4b1fd57fb000ecadb4176f/research/submissions/binary-rmfe-cross-annihilator-width.json",
+        "authors": [
+          "playfaculty"
+        ],
+        "title": "Keccak chi: separate GF(2)[X] encodings with additive recovery use at least 3k minus 3 coefficients in total and are linear at equality",
+        "relationship": "Cross-annihilation suggested counting in both directions. The proof here counts finite images rather than linear spans.",
+        "priority_evidence": "The linked merge gives the earlier additive recovery theorem and its equality conditions."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/blob/b185e84ef31911dd5fa2f9d449a31a8643fe3815/research/submissions/ethlib-chi-asymmetric-two-shift-rmfe-arbitrary-decoder-width.json",
+        "authors": [
+          "playfaculty"
+        ],
+        "title": "Two-shift width bound for Keccak chi with separate linear encoders and arbitrary decoding",
+        "relationship": "The earlier support argument singles out a pure change in a chain. Here a pure change allows a fourth input restricted to those coordinates.",
+        "priority_evidence": "The linked merge describes the two-shift support count for separate linear encoders."
+      }
+    ],
+    "discovery_basis": "I linked the three polynomial differences before separating pure and mixed coordinate changes. A fourth word supported on the pure coordinates permits a second image to encode the same mixed label as the first. Counting both label families replaces the additive span argument. The novelty is this split and double-image count under six-product recovery, not the numerical bound in isolation. No prior submission is imported."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-projective-fibers-nonlinear-width.json",
+    "reproduce": "Use Lean 4.36.0 with the five listed imports to check theorem result in the artifact."
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "I developed the linked-fiber split and double-image count and formalized the width inequality and EthLib reduction in Lean with AI assistance."
+  }
+}
