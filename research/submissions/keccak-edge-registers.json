@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Eight degree-136 Boolean equations optimally check EthLib Keccak-256 final blocks",
+  "claim": "There exist eight Boolean functions such that on every 136-byte bit table they vanish together exactly when some offset 0 through 135 begins the native paddingByte suffix. Each has Boolean degree at most 136. For every finite exact system on the same bits, the sum of individual degree bounds is at least 1088. Thus eight equations attain the minimum possible peak for eight. For n fixed blocks, any ordering of the 8n outputs and any finite field of size at least (8n+1) times 2^128, a one-variable affine sumcheck of two weighted parts has perfect completeness and error at most 2^-128. The prover sees the first uniform field point before choosing endpoints, then a fresh uniform point tests the line.",
+  "novelty": "Any nonempty high-bit pattern has two opposite boundary orientations. One forces a nonzero output regardless of the prior registers and marker bit. This permits just one degree increment per byte across eight simultaneous equations, attaining the Chevalley-Warning bound from the odd native image size.",
+  "limitations": "Final-block membership only. Boolean degree means XOR span of functions on bounded subsets of bits. No auxiliary witnesses. The exact terminal evaluation allows any split u(r) and packet(r) minus u(r). No commitment, privacy, full hash or runtime claim.",
+  "research_direction": "Keccak GKR input layer and hidden-length padding",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5343",
+      "relationship": "One Boolean hint on scalar bytes. Here no hint is supplied and the variables are the 1088 individual bits."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5360",
+      "relationship": "Adaptive linear reads measure a different resource from binary degree."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5368",
+      "relationship": "Overlapping affine alternatives. Here all eight nonlinear equations must vanish simultaneously."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the two boundary tests independently from the native byte reset rule. Uses classical Chevalley-Warning parity, polynomial root counting and standard affine sumcheck."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-edge-registers.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on KER.optimum."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
