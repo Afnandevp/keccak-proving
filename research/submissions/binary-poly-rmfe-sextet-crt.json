@@ -1,0 +1,99 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Binary Keccak packing for 129 to 3780 channels in 13 ceil(k/6) - 2 coefficients",
+  "claim": "For every 1 <= k <= 3780, result gives one GF(2)-linear encoder E from k bits to binary polynomials and one linear decoder D back to k bits. Every input polynomial has degree strictly below 13 ceil(k/6) - 2. For k arbitrary EthLib states, let b(x) collect the bits at column x in any common row and lane bit position. The chi output vector there is b(x) + D(E(1 + b(x+1)) * E(b(x+2))), with columns modulo five. Multiplication is ordinary and unreduced. The proof establishes D(E(u) * E(v)) = u * v coordinatewise for all binary vectors before applying the bit formula.",
+  "novelty": "At k = 3780 channels, this uniform degree-13 family achieves width 8188, versus 8823 from a derived (unmerged) mixed-site combination of existing ingredients (99 degree-10 five-channel sites plus degree-11 and larger sites via CRT) and 15116 from the credited tower theorem baseline 4(k - 1). Against the credited tower baseline 4(k - 1) it improves across all 129 <= k <= 3780 (6396 to 3469 at k = 1600, 4092 to 2221 at k = 1024), while the derived mixed-site comparator achieves smaller widths up to roughly 1600 channels (259 at 129, 2155 at 1024, 3455 at 1600). Six masks read six products after reduction in a binary field of degree 13. The 8190 elements outside the base field yield at least 630 distinct minimal polynomials. At each site six polynomials of degree below 11 and one shared field multiplier give 79 binary unknowns against 78 linear equations. A nonzero solution must have nonzero multiplier because evaluation is injective below degree 13. Multiplying each lift by all other site moduli isolates the group and its reader cancels the squared scale, saving two coefficients without coupling sites.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/f32f36452272b31d851fdecd9aaaf7b1134ebf13/research/submissions/poly-rmfe-tower.json",
+      "relationship": "The tower supplies the comparison bound and reaches much larger batches. It preserves entire local polynomial products. These readers recover only the six required bits from each reduced field product."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/b44ba352bbb2fd3f2a3562065c41f71c2b827f28/reports/pr-879-3cb60a4a15ea-17a97a0286fd.json",
+      "relationship": "This verified but rejected enlargement reaches width 2k - 13 through 128 channels. Its 243 at 128 beats 284 here. The improvement claimed here starts at 129 and comes from the field packing and short scaled lifts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/206477da4a5412e3b6fa15f5f42d5ffc0c0cbf10/research/submissions/binary-rmfe-tight-reader-width-envelope.json",
+      "relationship": "Establishes the equivalence of the chi and product laws and gives a necessary width. Here the product law proves the chi formula for constructed maps. The equivalence is not new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/f6253b07fd46b2e19d9776fb530ff24e083b95e4/research/submissions/septic-kernel-packing.json",
+      "relationship": "Coupled septic sites reach 88 channels on a progression. Here each degree-13 site gets its own scale. The earlier projective construction reaches 64 at https://github.com/MuncleUscles/keccak-proving/blob/2e6361e6b92062cb1261ed17ad42a1805f8ac94a/research/submissions/three-channel-projective-packing.json"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/895dcc763db2abb2f9660b65c8010be8bac4a91a/research/submissions/keccak-residue-peeling.json",
+      "relationship": "Bounds jointly observed residues and attains the quintic and sextic bounds under hypotheses. Here the input polynomial width follows from degree-13 sites. The common-encoder bound for degrees at least six is at https://github.com/MuncleUscles/keccak-proving/blob/42e90a8d4beb7eb9621ab44b0b861d9b4a035a89/research/submissions/keccak-residue-core.json"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/7c102f397eef172cdcb907febb76fdafef73ecb8/research/submissions/binary-field-packing-equality.json",
+      "relationship": "The local field degree meets the 2k + 1 floor for k = 6. This differs from unrestricted six-channel polynomial width, already settled at eight by https://github.com/MuncleUscles/keccak-proving/blob/3613374f438c3a6d0083684926526c5b0d01429c/research/submissions/six-channel-packing-width.json"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/ea88bee9cd0772a74521a9c5f437c6dfbc695cc3/research/submissions/silent-place-catalog-deg9-10.json",
+      "relationship": "Lists 99 degree-10 five-channel sites. Combining them with https://github.com/MuncleUscles/keccak-proving/blob/df5b3d5f56549055fa86049ed6c6b2d1fe9cddd5/research/submissions/sharp-binary-rmfe-gap-one.json , https://github.com/MuncleUscles/keccak-proving/blob/cc5cd01a7f273d54d04f0c853665b5f8023cb1a8/research/submissions/binary-field-packing-odd-degree-obstruction.json , and https://github.com/MuncleUscles/keccak-proving/blob/1adcaa28bb6cbd566a4d0db915a2a2b6b2e70d81/research/submissions/linked-polynomial-packing-width-family.json yields a derived (unmerged) mixed comparator beating this bound through k = 1600 (3455 vs 3469) but requiring 8823 vs 8188 at k = 3780."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/b44ba352bbb2fd3f2a3562065c41f71c2b827f28/reports/pr-453-4ccbb2bdaddc-e5f70d5946f3.json",
+      "relationship": "Rejected computational witness, alongside https://github.com/MuncleUscles/keccak-proving/blob/b44ba352bbb2fd3f2a3562065c41f71c2b827f28/reports/pr-4549-f58118115f1e-fb8f4283d395.json . Checking finite tables alone does not give the bounded-degree polynomial transfer with field semantics proved here."
+    }
+  ],
+  "research_direction": "Binary polynomial RMFE input width for batched Keccak chi products",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Hash/Keccak/Linear.lean#L159-L162",
+        "title": "The linear part of a Keccak round and the bit formula for chi",
+        "authors": [
+          "Thomas Coratger"
+        ],
+        "relationship": "The final step applies bit_chi. State and chi are defined in https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash/Keccak.lean#L51-L379 and the bit coordinates in https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash/Keccak/State.lean#L66-L82",
+        "priority_evidence": "Pinned EthLib source."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/formal/lean_vm/LeanVM/Protocol/Keccak/Rmfe.lean#L108-L118",
+        "title": "The reverse multiplication-friendly embedding of verifyKeccak",
+        "authors": [
+          "Tom Wambsgans",
+          "scaraven"
+        ],
+        "relationship": "The kernel test concerns a fixed 16-in-24 table, as does the verifier test at https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/verifier/src/keccak.rs#L311-L329",
+        "priority_evidence": "Pinned leanVM implementation."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/7784c66c30b7dd8e06423058190a7cb4f73511ef/formal/lean_vm/LeanVM/Protocol/Keccak/Rmfe.lean#L108-L115",
+        "title": "Faster kernel checks for the Keccak embedding",
+        "authors": [
+          "Tom Wambsgans",
+          "scaraven"
+        ],
+        "relationship": "Speeds up the fixed table check rather than constructing a width family.",
+        "priority_evidence": "Post-pin leanVM change of December 6, 2026."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/652b0d5b70044988073c5ebb1ae542adae741809/formal/Proofs/lean_vm_asm/NativeVm/Equiv/KeccakRmfe.lean#L21-L37",
+        "title": "The Keccak embedding tables as native words",
+        "authors": [
+          "Cody Gunton"
+        ],
+        "relationship": "Relates the existing constants to the native verifier. The present upper bound does not depend on those constants.",
+        "priority_evidence": "Post-pin leanVM change of December 22, 2026."
+      }
+    ],
+    "discovery_basis": "A search for six field columns whose mixed products span seven dimensions led to six independent squares modulo that span. Binary linear algebra gave the parity readers. A dimension count gives the shared multiplier separately at each site. The open comparisons concern smaller widths, slot rigidity and conditional field rigidity, not this construction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/binary-poly-rmfe-sextet-crt.json",
+    "reproduce": "Run pnp check research/submissions/binary-poly-rmfe-sextet-crt.json --lean on Lean 4.36.0 and check result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the sextet packing and short lifts with AI assistance. Formalized the field certificate, site count, polynomial transfer and EthLib chi application."
+  },
+  "limitations": "An existence bound on polynomial input coefficients, not an optimality result or a runtime estimate. No improvement is claimed through 128 channels. The construction leaves the hash and verifier tables unchanged."
+}
