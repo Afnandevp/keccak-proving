@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Six fixed KoalaBear sums are necessary and sufficient to recover the length of a valid EthLib Keccak-256 final block",
+  "claim": "For a field of order and characteristic 2130706433, six fixed linear observations of scalar bytes suffice to distinguish every pair of correctly padded 136-byte EthLib Keccak-256 blocks with different payload lengths in 0 through 135. Every linear map with this separation property needs at least six outputs. Payload bytes are arbitrary. Block vectors extend by zero outside the rate. For the same attaining map, check a reported length and six observations consistent with some valid block of that length. Compare the degree-five fingerprint with the exact weighted input evaluation at a uniform point of a field of order 2130706433^5 containing the base field. Honest answers pass at every point. Every fixed report of a different length meeting the consistency condition passes with probability at most 2^(-128).",
+  "novelty": "Count reachable observations of valid marker strings, unrestricted byte strings and unrestricted field strings together. Each new digit produces a disjoint translate of the byte observations, while growth of the field span forces 256 disjoint byte translates. A sixth-power inequality excludes five outputs. For attainment, couple two nineteen-digit radix sums by a determinant-128 matrix and use the resulting congruence to read seven more positions without field wraparound.",
+  "limitations": "Length recovery on already valid blocks, with exact terminal access and consistency of the report assumed. No validation of padding or commitments, full hash verification, decoder cost or runtime bound.",
+  "research_direction": "Keccak-specific GKR input metadata for pad10*1",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1729",
+      "relationship": "Recovers length by inspecting the padding itself. Here only fixed linear observations are available."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5182",
+      "relationship": "Interpolates selectors using given length digits and markers. Here the length is unknown."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5197",
+      "relationship": "Checks validity for a supplied length against raw and padded bytes. Here validity is promised and raw bytes are unavailable."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5273",
+      "relationship": "Prices affine Horner computation for padding verification, a different cost and predicate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/5338",
+      "relationship": "Checks delimiter bytes across jobs with given selectors. Here no length selector is supplied."
+    },
+    {
+      "reference": "https://www.acadiau.ca/~ecurry/research/ecurry-mtholyoke-2012.pdf",
+      "relationship": "Background on multidimensional radix systems."
+    },
+    {
+      "reference": "https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.pdf",
+      "relationship": "Standard random polynomial identity testing for the terminal check."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Independent derivation from marker location, prefix score growth and integer row budgets. An independent Codex reviewer suggested adding the standard fingerprint check. No research bundle dependencies."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-length-readout.json",
+    "reproduce": "Run the pinned Policy v7 Lean verifier on LR.optimum."
+  },
+  "attribution": {
+    "wallet": "0xabfc1b8bd5dd1a9c3383cf60c9388f35558b9bad",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Al Amin selected the track and scope. Codex developed the construction and Lean proof.",
+    "agent": {
+      "harness": "Codex",
+      "workflow": "Independent discovery, prior-work comparison, formal proof and local validation"
+    }
+  }
+}
