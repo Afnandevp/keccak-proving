@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact chi5 Dickson-radical Walsh spectrum, Parseval law, 24-round composition, RC[0..2] witness, and EthLib.keccakF bijectivity",
+  "claim": "Directly over pinned EthLib.Cryptography.Hash.Keccak (theta, rho, pi, chi, iota, round, keccakF, RC, ROUNDS = 24), KeccakSpectralParseval.result proves six exact algebraic theorems in strict Shape A (zero self-definitions and zero decide/Decidable/BEq constants in result.type): (0) direct bit-level row grounding of chi5 to EthLib.Cryptography.Hash.Keccak.chi (forall A y z, row5 (chi A) y z = chi5 (row5 A y z)); (1) exact chi5 Walsh-spectrum Dickson-radical dichotomy and cardinality-stratified value classification: for all dx dy u v : Fin 32, q = walshChi5 dx dy u v and d = countChi5 dx dy satisfy (d = 0 -> q = 0), (d = 2 -> q in {0, +-2}), (d = 4 -> q in {0, +-4}), (d = 8 -> q in {0, +-4, +-8}), (d = 32 -> q in {0, +-8, +-16, 32}) excluding -32, and globally q in {0, +-2, +-4, +-8, +-16, 32}, proved algebraically via the Dickson quadratic-form radical K subseteq V (q^2 in {0, d * 2^k} with k >= 1 for dx != 0); (2) exact Parseval / Frobenius energy conservation: for all dx dy : Fin 32, sum_{u,v < 32} walshChi5(dx, dy, u, v)^2 = 1024 * countChi5(dx, dy), proved algebraically via general N-bit Fourier indicator orthogonality; (3) exact multi-round (forall R : Nat) and full 24-round EthLib.keccakF Chapman-Kolmogorov spectral-matrix composition and mode decomposition: keccakRounds 24 A = keccakF A, 2^(1600*R) * spectralMat1600 (keccakRounds R) dx dz u w = spectralChain R dx dz u w (transferring each iota step via the character factor sgn(<v, RC[k mod 24]>)), specialization to 24-round keccakF at (u, w) = (0, 0), and the exact matComp mode split separating the zero-mode (v = 0) term from the nonzero-mode (v >= 1) sum; (4) an explicit 3-round EthLib Keccak RC[0..2] round-constant non-degeneracy witness (d0, d1, d2, d3, u1 : State) with u1 != 0, <u1, RC[0]> = 1, strictly positive row-transition counts across all 320 5-bit rows in rounds 0, 1, and 2, exact zero sum between the RC[0]-signed u1-mode 4-row Walsh product and the zero-mode product, and universal empty-solution-set proof showing no State A satisfies the 3-round difference system (d0, d1, d2, d3); and (5) exact algebraic linearity, phase-character law, and global permutation bijectivity directly over EthLib: GF(2)-linearity and zero-preservation of the 1600-bit linear layer L = pi ∘ rho ∘ theta (L (A ^^^ B) = L A ^^^ L B, L 0 = 0), exact involution and Walsh phase-character law of iota ir across all ir : Fin 24 and v : Fin 2^1600 (sgn(<v, iota ir A>) = sgn(<v, RC[ir]>) * sgn(<v, A>)), exact bijectivity of chi via its explicit algebraic inverse y0 ^^^ (~~~y1 &&& (y2 ^^^ (~~~y3 &&& y4))), exact bijectivity of every round EthLib.round ir (using the Frobenius factoring theta-column inverse f^192 = id), and exact bijectivity of the full 24-round permutation EthLib.keccakF.",
+  "novelty": "Extends algebraic Walsh-Fourier analysis of EthLib Keccak for proving-system arithmetization and permutation characterization beyond single-layer support counts (#5004) and 1-to-3-round magnitude/coset bounds (#5066) with five unified Shape A results in one self-contained bundle: (1) an algebraic Dickson-radical proof of the exact chi5 Walsh-spectrum value set {0, +-2, +-4, +-8, +-16, 32} stratified by transition count d in {0, 2, 4, 8, 32}; (2) an algebraic Parseval / Frobenius conservation identity sum_{u,v} q^2 = 1024 * countChi5(dx, dy) from general N-bit Fourier orthogonality; (3) exact forall-R and full 24-round EthLib.keccakF Chapman-Kolmogorov spectral-matrix composition with explicit v = 0 vs v >= 1 mode decomposition; (4) a concrete 3-round RC[0..2] non-degeneracy witness whose global solution set is empty and governed by a single nonzero Fourier mode u1 with <u1, RC[0]> = 1; and (5) exact algebraic GF(2)-linearity of pi ∘ rho ∘ theta, Walsh phase-character law of iota, explicit algebraic inverses of chi and theta (via Frobenius factoring f^191), and full 24-round EthLib.keccakF bijectivity.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #5004 (single-layer EthLib Keccak chi and chi^-1 Walsh-spectrum support cardinalities and active-row fan-out frontiers)",
+      "relationship": "Prior single-layer spectral work: #5004 classifies nonzero spectral support cardinalities |S(dx, dy)| and active-row fan-out frontiers for isolated chi and chi^-1, whereas this work proves the exact algebraic Dickson-radical value spectrum {0, +-2, +-4, +-8, +-16, 32} stratified by countChi5, exact Parseval energy conservation, full 24-round Chapman-Kolmogorov matrix composition, and a 3-round RC[0..2] non-degeneracy witness."
+    },
+    {
+      "reference": "keccak-proving PR #5066 (multi-round EthLib Keccak chi spectral-matrix magnitude bounds, active-row floors, 4,096-transition classification, and per-round RC[ir] mode-coupling ratios)",
+      "relationship": "Prior multi-round spectral work: #5066 proves entry magnitude bounds, active-row floors, 4,096-transition classification, and a per-round 9:1 RC[ir][0] mode-coupling ratio, whereas this work establishes the exact Dickson-radical spectral dichotomy, exact Parseval conservation, the exact forall-R and 24-round EthLib.keccakF Chapman-Kolmogorov mode decomposition, and a concrete 3-round RC[0..2] non-degeneracy witness."
+    },
+    {
+      "reference": "keccak-proving research/submissions/keccak-theta-order-192-frontier.json (exact order 192 of Keccak theta)",
+      "relationship": "Establishes the exact order 192 of the Keccak theta step (theta^192 = id, theta^64 != id, theta^96 != id) in its standalone model; our bundle independently proves EthLib.theta bijectivity via binary-doubled Frobenius factoring (fPow2..fPow192 = id, fPow191 = thetaInv) directly over EthLib.Cryptography.Hash.Keccak.State."
+    },
+    {
+      "reference": "keccak-proving research/submissions/chi-layer-exact-and-bijective.json (full 1,600-bit chi bijectivity and 1,600 AND cost)",
+      "relationship": "Proves full 1,600-bit Keccak chi bijectivity and exact 1,600 AND-gate complexity in the XOR-AND straight-line circuit model; our bundle proves EthLib.chi bijectivity directly on 25 UInt64 lanes alongside EthLib.keccakF bijectivity and the exact Walsh-Fourier / Parseval / Chapman-Kolmogorov composition."
+    }
+  ],
+  "research_direction": "EthLib Keccak Walsh-spectrum dichotomy, Parseval law, 24-round composition, RC[0..2] witness, and keccakF bijectivity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked MuncleUscles/keccak-proving PRs through #5392 and upstream/research on 2027-01-02; zero prior or open PRs conflict with KeccakSpectralParseval.result (chi5 Dickson-radical Walsh-spectrum dichotomy, exact Parseval conservation, 24-round EthLib.keccakF Chapman-Kolmogorov composition and mode split, 3-round RC[0..2] non-degeneracy witness, and unified EthLib.keccakF bijectivity). Related prior art (#5004, #5066, keccak-theta-order-192-frontier, chi-layer-exact-and-bijective) is credited above."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-keccak-spectral-parseval-composition.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-keccak-spectral-parseval-composition.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ec86ff8f90f8f4eaada553c4c8a5fc5189fcaf8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-neon",
+      "harness": "opencode"
+    },
+    "contributions": "Self-contained Lean 4.36.0 algebraic formalization directly over EthLib.Cryptography.Hash.Keccak.State: general N-bit Fourier orthogonality and Parseval conservation, quadratic-form Dickson-radical dichotomy specialized to chi5, exact forall-R and 24-round EthLib.keccakF Chapman-Kolmogorov spectral-matrix composition with mode-0/nonzero split, an explicit 3-round RC[0..2] round-constant non-degeneracy witness, and exact GF(2)-linearity of pi ∘ rho ∘ theta, iota Walsh phase-character law, explicit algebraic inverses of chi and theta (via Frobenius factoring f^191), and full 24-round EthLib.keccakF bijectivity in strict Shape A with zero self-definitions and zero source import headers."
+  },
+  "limitations": "The exact 24-round Chapman-Kolmogorov identity and v = 0 vs v >= 1 mode decomposition are symbolic identities over 2^1600, while the concrete round-constant non-degeneracy witness covers 3 rounds (RC[0..2]); deriving tight quantitative bounds on the full 24-round nonzero-mode sum across arbitrary transition sequences remains open."
+}
